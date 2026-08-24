@@ -1,0 +1,828 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Redirect to /app/ if URL contains auth hash or query parameters (e.g. magic link or OAuth callback) -->
+  <script>
+    if (window.location.hash && (window.location.hash.includes('access_token') || window.location.hash.includes('recovery') || window.location.hash.includes('error='))) {
+      window.location.href = '/app/' + window.location.hash;
+    } else if (window.location.search && (window.location.search.includes('code=') || window.location.search.includes('type=recovery') || window.location.search.includes('error='))) {
+      window.location.href = '/app/' + window.location.search + window.location.hash;
+    }
+
+    // Clean up any old root service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for (let registration of registrations) {
+          if (registration.scope === window.location.origin + '/') {
+            registration.unregister().then(function(success) {
+              if (success) {
+                console.log('Unregistered root service worker');
+              }
+            });
+          }
+        }
+      });
+    }
+  </script>
+  <!-- Primary Meta Tags -->
+  <title>Arkiolabs — Premium Mobile App Development Studio</title>
+  <meta name="title" content="Arkiolabs — Mobile App & Brand Influencer Marketing Marketplace">
+  <meta name="description" content="Arkiolabs is a premium mobile app development studio building exclusively native and cross-platform iOS and Android applications. No websites. No web apps. Pure mobile excellence.">
+  <meta name="keywords" content="arkiolabs, mobile app development, iOS app development, Android app development, Flutter app development, React Native, cross-platform mobile apps, mobile app studio, app agency, Swift development, Kotlin development, milestone escrow, mobile app design, app store submission, mobile backend, Firebase, Supabase, app development company">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  <meta name="author" content="Arkiolabs Team">
+  <meta name="revisit-after" content="7 days">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://arkiolabs.com/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arkiolabs.com/">
+  <meta property="og:title" content="Arkiolabs — Mobile App & Brand Influencer Marketing Marketplace">
+  <meta property="og:description" content="Arkiolabs is a premium mobile app development studio building exclusively native and cross-platform iOS and Android applications. No websites. No web apps. Pure mobile excellence.">
+  <meta property="og:image" content="https://arkiolabs.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Arkiolabs">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@arkiolabs">
+  <meta name="twitter:title" content="Arkiolabs — Mobile App & Brand Influencer Marketing Marketplace">
+  <meta name="twitter:description" content="Arkiolabs is a premium mobile app development studio building exclusively native and cross-platform iOS and Android applications. No websites. No web apps. Pure mobile excellence.">
+  <meta name="twitter:image" content="https://arkiolabs.com/twitter-card.png">
+
+  <!-- App Store Links -->
+  <meta name="apple-itunes-app" content="app-id=YOUR_APP_STORE_ID">
+  <meta name="google-play-app" content="app-id=com.arkiolabs.studio">
+
+  <!-- Mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#256de8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Arkiolabs",
+    "alternateName": [
+      "Arkiolabs App",
+      "Arkiolabs iOS Development",
+      "Arkiolabs Android Development",
+      "Arkiolabs Cross-Platform Apps"
+    ],
+    "description": "Arkiolabs is a premium mobile app development studio. We build exclusively native and cross-platform mobile applications — iOS, Android, and Flutter — with milestone-based escrow payments and 100% client code ownership.",
+    "applicationCategory": "BusinessApplication, DeveloperApplication",
+    "applicationSubCategory": "Mobile App Development Studio",
+    "operatingSystem": "Android, iOS, Web, Windows, macOS, Linux",
+    "url": "https://arkiolabs.com",
+    "downloadUrl": "https://arkiolabs.com",
+    "installUrl": "https://arkiolabs.com",
+    "screenshot": [
+      "https://arkiolabs.com/screenshots/discover.png",
+      "https://arkiolabs.com/screenshots/chat.png",
+      "https://arkiolabs.com/screenshots/map.png"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "124"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Arkiolabs Team",
+      "url": "https://linkedin.com/company/arkiolabs",
+      "jobTitle": "Founder & CEO",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Arkiolabs"
+      }
+    },
+    "featureList": [
+      "iOS App Development",
+      "Android App Development",
+      "Real-time Chat",
+      "Cross-Platform Flutter Apps",
+      "Cloud Backend Integration",
+      "App Store Submission",
+      "Milestone Escrow Payments",
+      "QA Testing Pipelines",
+      "Push Notifications",
+      "Source Code Ownership",
+      "Escrow Payments"
+    ],
+    "keywords": "promo, influencer, brand, promo app, promo influencer, promo brand, arkiolabs, promo creator, promo marketplace, app projects app, influencer marketing app, brand creator collaboration, mobile app studio India, find influencers"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Arkiolabs",
+    "legalName": "Arkiolabs",
+    "url": "https://arkiolabs.com",
+    "logo": "https://arkiolabs.com/logo.png",
+    "description": "Arkiolabs is a direct mobile app development studio connecting brands and mobile app clients.",
+    "foundingDate": "2026",
+    "founder": {
+      "@type": "Person",
+      "name": "Arkiolabs Team",
+      "age": "18",
+      "description": "Premium Mobile App Development Studio"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Remote",
+      "addressRegion": "Global",
+      "addressCountry": "IN"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "hello@arkiolabs.com",
+      "contactType": "customer support"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/arkiolabs",
+      "https://www.instagram.com/arkiolabs",
+      "https://twitter.com/arkiolabs",
+      "https://arkiolabs.com",
+      "https://www.producthunt.com/posts/arkiolabs"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Arkiolabs",
+    "url": "https://arkiolabs.com",
+    "description": "Free creator and brand mobile app development studio",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://arkiolabs.com/search?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Arkiolabs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arkiolabs is a premium mobile app studio where brands post project milestones and mobile app clients discover deals, apply, and collaborate directly. It is available on Android, iOS, and Web at arkiolabs.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Arkiolabs work for brands?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Brands build a campaign card with their budget, niche requirements, and platform preferences. They receive direct creator applications, shortlist/hire creators, secure the budget in escrow, and chat with creators directly using in-app tools."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does Arkiolabs work for influencers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Influencers connect their social profiles to build their Arkiolabs Page, browse active project milestones, filter deals by rate or location, and apply directly to brands. Secured escrow holds guarantee payouts upon verified deliverable approval."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Arkiolabs free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Arkiolabs is completely free for both brands and influencers. There are no subscriptions, in-app purchases, or hidden fees."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What platforms is Arkiolabs available on?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arkiolabs is available on Android, iOS, Web, Windows, macOS, and Linux. The web portal is accessible at arkiolabs.com."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who built the Arkiolabs app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arkiolabs was built by Arkiolabs Team, an 18-year-old Computer Science student from Rajamundry, Andhra Pradesh, India, studying at Godavari Global University."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a Campaign Card at Arkiolabs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Campaign Card is a structured brand deal listing containing description, target demographics, hashtags, platform preferences, and budgets that creators can swipe or apply to directly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Arkiolabs have a Linktree alternative?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Arkiolabs offers 'Arkiolabs Page', a free link-in-bio page feature at arkiolabs.com/@username where influencers can showcase linked socials, portfolios, and details."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is Arkiolabs different from other mobile app development studios?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arkiolabs is a direct brand-creator app with no intermediaries. It integrates real-time chat, escrow payments, dispute mediation, map-based brand discovery, and leaderboard ranks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What social platforms does Arkiolabs support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arkiolabs supports Instagram, YouTube, TikTok, Twitter/X, LinkedIn, and Snapchat with automatic follower sync capabilities."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://arkiolabs.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Features",
+        "item": "https://arkiolabs.com/features"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Pricing",
+        "item": "https://arkiolabs.com/pricing"
+      }
+    ]
+  }
+  </script>
+  <!-- Primary Meta Tags -->
+  <!-- Canonical URL -->
+  <!-- Open Graph / Facebook -->
+  <!-- Twitter Card -->
+  <!-- App Store Links -->
+  <!-- Mobile -->
+  <meta charset="UTF-8">
+  <!-- SEO Meta Tags -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=My+Soul&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Neue Montreal"', 'Inter', 'sans-serif'],
+            display: ['"Neue Montreal"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brandBg: '#FFFFFF',
+            brandPurple: '#256de8',
+            brandPink: '#EC4899',
+            brandMuted: '#6B7280',
+            brandCard: 'rgba(0, 0, 0, 0.01)',
+            brandBorder: 'rgba(0, 0, 0, 0.05)',
+          },
+          boxShadow: {
+            glow: '0 0 30px rgba(0, 0, 0, 0.05)',
+            glowPink: '0 0 30px rgba(0, 0, 0, 0.03)',
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @font-face {
+      font-family: 'Neue Montreal';
+      src: url('https://framerusercontent.com/assets/EN0wrjjcgDdG3SMgxfEI19PNHRs.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Neue Montreal';
+      src: url('https://framerusercontent.com/assets/vEydk8LUwvYV3ZJtsQhKLqsza0.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #171717;
+      overflow-x: hidden;
+      font-family: 'Neue Montreal', sans-serif;
+    }
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E5E7EB;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D1D5DB;
+    }
+    /* Glassmorphism Class */
+    .glass {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .glass-hover:hover {
+      border-color: rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.03);
+    }
+    /* Smooth Drift for Background Glows */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+    .floating-glow {
+      animation: floatSlow 8s infinite alternate ease-in-out;
+    }
+    /* Accordion Custom Transitions */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+    }
+    .faq-active .faq-content {
+      max-height: 200px;
+    }
+    /* Infinite Logo Ticker Styles */
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 35s linear infinite;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen">
+  <!-- ================= NAVBAR ================= -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white border-b border-black/[0.06] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" id="nav-logo" class="text-3xl font-semibold tracking-tight flex items-center gap-0.5 text-[#171717] transition-colors duration-300" style="font-family: 'My Soul', cursive;">
+        Arkiolabs<span class="text-[#256de8] font-bold text-4xl">.</span>
+      </a>
+      <!-- Action Buttons -->
+      <div id="nav-links" class="hidden md:flex items-center gap-6">
+        <a href="about.html" id="nav-about" class="text-[14px] font-medium text-[#171717]/60 hover:text-[#171717] transition-colors duration-300">
+          About us
+        </a>
+        <a href="features.html" id="nav-capabilities" class="text-[14px] font-medium text-[#171717]/60 hover:text-[#171717] transition-colors duration-300">Capabilities
+        </a>
+        <a href="contact.html" id="nav-cta" class="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-[13px] font-medium hover:bg-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-sm">Start a Project
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center text-[#171717] focus:outline-none transition-colors duration-300" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Menu Drawer (Slide down) -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-black/[0.05] shadow-lg flex flex-col px-6 py-6 gap-4 z-40">
+      <a href="about.html" class="text-[16px] font-medium text-[#171717]/85 hover:text-[#171717] transition-colors py-2 border-b border-black/[0.03]">
+          About us
+        </a>
+      <a href="features.html" class="text-[16px] font-medium text-[#171717]/85 hover:text-[#171717] transition-colors py-2 border-b border-black/[0.03]">Capabilities
+        </a>
+      <a href="contact.html" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-[#256de8] text-white text-[14px] font-medium hover:bg-[#256de8]/90 transition-all shadow-sm mt-2 w-full">Start a Project
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </div>
+  </nav>
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative z-10 pt-32 pb-20 md:pt-40 md:pb-28 px-6 flex flex-col items-center text-center max-w-7xl mx-auto">
+    <!-- Glowing eyebrow pill -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 border border-black/10 mb-6">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#256de8]"></span>
+      <span class="text-[11px] font-medium tracking-[0.08em] text-[#171717]/60 uppercase">Elite mobile-only app studio</span>
+    </div>
+    <!-- Main Heading -->
+    <h1 class="text-4xl sm:text-6xl md:text-[72px] font-medium tracking-[-0.02em] leading-[1.05] max-w-4xl mb-8 text-[#171717]">
+      Mobile app delivery that delivers results in <span class="text-[#EC4899]/90">days, not quarters.</span>
+    </h1>
+    <!-- Subtext -->
+    <p class="text-sm sm:text-base md:text-[17px] text-[#171717]/60 max-w-2xl leading-[1.4] mb-12">
+      Swift, Kotlin, Flutter — matched perfectly to your vision. No bloated agencies. No endless revisions. Build, test, and ship your mobile app with milestone-backed delivery.
+    </p>
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+      <a href="contact.html" class="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#171717] text-sm font-medium text-white hover:bg-black hover:scale-[1.02] active:scale-[0.98] transition-all gap-2 shadow-sm">
+        Start a Project
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"><path d="M1.5 6H10.5M10.5 6L6 1.5M10.5 6L6 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="leaderboard.html" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-black/15 text-sm font-medium text-[#171717] hover:bg-black/5 active:scale-[0.98] transition-all">
+        View Our Work
+      </a>
+    </div>
+  </section>
+  <!-- ================= FEATURES GRID ================= -->
+  <section id="features" class="relative z-10 py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-black/5">
+    <div class="text-center mb-20">
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] mb-6 text-[#171717]">Our Mobile-Only Capabilities</h2>
+      <p class="text-[#171717]/60 max-w-xl mx-auto font-normal text-sm leading-relaxed">We build nothing but mobile apps. Every engineer, every process, every tool is optimized for iOS and Android excellence.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Feature Card 1 -->
+      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
+            <i data-lucide="search" class="w-4.5 h-4.5"></i>
+          </div>
+          <h3 class="text-lg font-medium mb-2 text-[#171717]">iOS Native Development</h3>
+          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Swift, SwiftUI, UIKit, CoreData, on-device AI. Built exclusively for Apple's ecosystem with App Store submission handled end-to-end.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
+          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </div>
+      </div>
+      <!-- Feature Card 2 -->
+      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
+            <i data-lucide="briefcase" class="w-4.5 h-4.5"></i>
+          </div>
+          <h3 class="text-lg font-medium mb-2 text-[#171717]">Android Native Development</h3>
+          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Kotlin, Jetpack Compose, Coroutines, Material Design 3. Native Android that feels fast, beautiful, and completely at home on every device.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
+          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </div>
+      </div>
+      <!-- Feature Card 3 -->
+      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
+            <i data-lucide="message-square" class="w-4.5 h-4.5"></i>
+          </div>
+          <h3 class="text-lg font-medium mb-2 text-[#171717]">Cross-Platform Apps</h3>
+          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Flutter and React Native — one codebase, two stores. We extract maximum performance without sacrificing the native feel your users expect.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
+          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </div>
+      </div>
+      <!-- Feature Card 4 -->
+      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
+            <i data-lucide="bar-chart-3" class="w-4.5 h-4.5"></i>
+          </div>
+          <h3 class="text-lg font-medium mb-2 text-[#171717]">Cloud &amp; Backend</h3>
+          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Supabase, Firebase, Node.js. Real-time sync, offline-first architecture, secure auth, and scalable APIs purpose-built for mobile workloads.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
+          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </div>
+      </div>
+      <!-- Feature Card 5 -->
+      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
+            <i data-lucide="shield" class="w-4.5 h-4.5"></i>
+          </div>
+          <h3 class="text-lg font-medium mb-2 text-[#171717]">Milestone Escrow</h3>
+          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Your budget is locked per sprint and released only when your milestone passes QA review. No ghosting. No overcharges. 100% accountability.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
+          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </div>
+      </div>
+      <!-- Feature Card 6 -->
+      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
+            <i data-lucide="trophy" class="w-4.5 h-4.5"></i>
+          </div>
+          <h3 class="text-lg font-medium mb-2 text-[#171717]">App Performance Tracking</h3>
+          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">We publicly track every app we've shipped — store ratings, MAU growth, and crash-free rates. Radical transparency, client-approved metrics.</p>
+        </div>
+        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer" onclick="window.location.href='/leaderboard'">
+          View Apps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= PERFORMANCE & IMPACT (CASE STUDY) ================= -->
+  <section id="metrics" class="relative z-10 py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-black/5">
+    <div class="text-center mb-20">
+      <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] mb-6 text-[#171717]">Built for Intent & Impact</h2>
+      <p class="text-[#171717]/60 max-w-xl mx-auto font-normal text-sm leading-relaxed">We ship apps, not excuses. Every project tracked, every milestone accountable, every deliverable production-ready.</p>
+    </div>
+    <!-- Case Study Grid layout -->
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+      <!-- Quote block (left) -->
+      <div class="lg:col-span-7 bg-black/[0.01] border border-black/5 rounded-2xl p-8 md:p-12 flex flex-col justify-between relative overflow-hidden">
+        <!-- Subtle back glow -->
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#256de8]/3 rounded-full filter blur-[60px] pointer-events-none"></div>
+        <div>
+          <i data-lucide="quote" class="w-10 h-10 text-black/10 mb-8"></i>
+          <p class="text-lg md:text-xl leading-relaxed text-[#171717] font-normal mb-8">
+            "What Arkiolabs builds is the operating system of our mobile business. They delivered our iOS app in 6 weeks, under budget, with zero revisions needed. The code quality was exceptional."
+          </p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full border border-black/10 bg-black/5 flex items-center justify-center font-semibold text-[#171717]">
+            SJ
+          </div>
+          <div>
+            <h4 class="font-medium text-sm text-[#171717]">Rajan Mehta</h4>
+            <span class="text-xs text-black/45">Co-Founder @ Wavepath Health</span>
+          </div>
+        </div>
+      </div>
+      <!-- Metric block (right) -->
+      <div class="lg:col-span-5 bg-black/[0.01] border border-black/5 rounded-2xl p-8 md:p-12 flex flex-col justify-center items-center text-center relative overflow-hidden">
+        <div class="absolute -left-20 -top-20 w-80 h-80 bg-[#256de8]/3 rounded-full filter blur-[60px] pointer-events-none"></div>
+        <span class="text-6xl md:text-7xl font-semibold tracking-tight text-[#256de8] mb-4">6 Weeks</span>
+        <h3 class="text-xl font-medium mb-2 text-[#171717]">Average App-to-Store Timeline</h3>
+        <p class="text-[#171717]/60 text-sm font-normal leading-relaxed max-w-xs">
+          From scoping and design through QA, TestFlight, and live App Store submission. Delivered with milestone escrow on every sprint.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FAQ SECTION ================= -->
+  <section id="faq" class="relative z-10 py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-black/5 bg-white">
+    <div class="grid md:grid-cols-[1fr_1.8fr] gap-12 md:gap-16 items-start">
+      <!-- Left Column: Title & CTA -->
+      <div class="sticky top-28 text-center md:text-left">
+        <h2 class="text-4xl sm:text-[48px] font-normal tracking-[-0.02em] leading-[1.1] mb-8 text-[#171717]">
+          Frequently Asked Questions
+        </h2>
+        <a href="contact.html" class="group inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#171717] hover:bg-black text-white text-[13px] font-normal hover:scale-[1.02] active:scale-[0.98] transition-all gap-1.5 shadow-sm">
+          Book a call
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <!-- Right Column: Accordion List -->
+      <div class="space-y-4">
+        <!-- FAQ item 1 -->
+        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
+          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-normal text-black tracking-tight pr-4">What tech stack does Arkiolabs use?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
+              We build natively in Swift and Kotlin for maximum performance. For cross-platform projects, we use Flutter as our primary framework. React Native is available upon request. All backends are built on Supabase or Firebase.
+            </p>
+          </div>
+        </div>
+        <!-- FAQ item 2 -->
+        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
+          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-normal text-black tracking-tight pr-4">How do your milestone escrow payments work?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
+              We split every project into milestones. Your payment for each milestone is held in escrow and released only after you review and approve the deliverable. If we miss a milestone, you get your money back. Simple.
+            </p>
+          </div>
+        </div>
+        <!-- FAQ item 3 -->
+        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
+          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-normal text-black tracking-tight pr-4">How long does it take to build a mobile app?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
+              Simple apps: 4–6 weeks. Mid-complexity with backend: 8–14 weeks. Enterprise apps: 16+ weeks. We provide a detailed sprint plan after scoping, so you always know what you're getting and when.
+            </p>
+          </div>
+        </div>
+        <!-- FAQ item 4 -->
+        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
+          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-normal text-black tracking-tight pr-4">Do I own the source code?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
+              100% yes. You receive full source code, assets, and repository access at every milestone. There are no licensing fees, no lock-in, and no proprietary dependencies. Your app belongs to you entirely.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= UNIFIED FOOTER & CTA (TWOSPOON STYLE) ================= -->
+  <section id="download" class="relative overflow-hidden bg-[#f8f8f8] py-32 px-6 flex flex-col justify-between min-h-[85vh] border-t border-black/5">
+    <!-- Centered CTA Content -->
+    <div class="relative z-20 max-w-4xl mx-auto text-center my-auto flex flex-col items-center">
+      <!-- Glowing eyebrow pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 border border-black/10 mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#256de8]"></span>
+        <span class="text-[11px] font-medium tracking-[0.08em] text-[#171717]/60 uppercase">Elite mobile-only app studio</span>
+      </div>
+      <!-- Main Heading -->
+      <h2 class="text-4xl sm:text-6xl font-medium tracking-[-0.02em] leading-[1.05] text-[#171717] max-w-3xl mb-8">
+        Turn Your App Idea Into a Live Product.
+      </h2>
+      <!-- Subtext -->
+      <p class="text-sm sm:text-base md:text-[17px] text-[#171717]/60 max-w-2xl leading-[1.4] mb-12">
+        Stop waiting on bloated agencies. We build exclusively mobile — iOS, Android, Flutter — with transparent milestones, escrow-backed delivery, and 100% code ownership for you.
+      </p>
+      <!-- CTA Button -->
+      <a href="contact.html" id="nav-cta" class="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-[13px] font-medium hover:bg-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-sm">Start a Project
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <!-- Expanded Footer Links Grid -->
+            <div class="relative z-20 w-full max-w-7xl mx-auto mt-24 pt-16 border-t border-black/8 grid grid-cols-2 md:grid-cols-7 gap-8 text-left">
+      <!-- Brand column -->
+      <div class="col-span-2 space-y-4">
+        <a href="index.html" class="text-3xl font-semibold tracking-tight text-[#171717] flex items-center gap-0.5" style="font-family:'My Soul',cursive;">Arkiolabs<span class="text-[#256de8] font-bold text-4xl">.</span></a>
+        <p class="text-xs text-[#171717]/55 leading-relaxed max-w-sm">We build exclusively mobile — iOS, Android, Flutter. No websites. No desktop. Just world-class native and cross-platform mobile apps delivered with precision.</p>
+      </div>
+      <!-- Column 1: Platform Features -->
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Platform</span>
+        <a href="features.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Platform Overview</a>
+        <a href="discovery-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">iOS Development</a>
+        <a href="campaign-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Android Development</a>
+        <a href="collaboration-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Cross-Platform Apps</a>
+        <a href="analytics-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Backend &amp; Cloud</a>
+        <a href="contact.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Start a Project</a>
+      </div>
+      <!-- Column 2: Guides & Resources -->
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Guides</span>
+        <a href="how-it-works.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">How it Works</a>
+        <a href="brand-guide.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Brand Guide</a>
+        <a href="influencer-guide.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Influencer Guide</a>
+        <a href="escrow-guide.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Escrow Guide</a>
+        <a href="leaderboard.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Leaderboard</a>
+      </div>
+      <!-- Column 3: Support & Safety -->
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Support</span>
+        <a href="help-center.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Help Center</a>
+        <a href="troubleshooting.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Troubleshooting</a>
+        <a href="getting-started.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Getting Started</a>
+        <a href="contact.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Contact Support</a>
+        <a href="community-guidelines.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Community Guidelines</a>
+      </div>
+      <!-- Column 4: Insights & Blog -->
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Insights</span>
+        <a href="blog/index.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Blog Home</a>
+        <a href="blog/platform-vs-agency.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Platform vs. Agency</a>
+        <a href="blog/escrow-rise.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Rise of Escrow</a>
+        <a href="blog/escrow-benefits.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Escrow Benefits</a>
+        <a href="blog/engagement-optimize.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Optimize Engagement</a>
+      </div>
+      <!-- Column 5: Legal & Programs -->
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Legal &amp; Beta</span>
+        <a href="about.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">About Us</a>
+        <a href="beta.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Beta Program</a>
+        <a href="research.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Research Center</a>
+        <a href="privacy-policy.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Terms of Service</a>
+        <a href="delete-account.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Delete Account</a>
+      </div>
+    </div>
+    <!-- Bottom Copyright Row -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-xs text-white/40">&copy; 2026 Arkiolabs. All rights reserved.</p>
+    </div>
+  </section>
+  <!-- ================= SCRIPTS ================= -->
+  <!-- Unicorn Studio WebGL script -->
+  <script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.2.1/dist/unicornStudio.umd.js"></script>
+  <script>
+    // Initialize Unicorn Studio WebGL scene
+    if (typeof UnicornStudio !== 'undefined') {
+      UnicornStudio.init();
+    }
+    // Initialize Lucide Icons
+    lucide.createIcons();
+    // Universal Navbar & Scroll handling
+    (function() {
+      const navbar = document.getElementById('navbar');
+      const navLogo = document.getElementById('nav-logo');
+      const navCta = document.getElementById('nav-cta');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+      const navLinks = Array.from(navbar.querySelectorAll('a')).filter(a => {
+        return a !== navLogo && a !== navCta && !a.closest('#mobile-menu');
+      });
+      let mobileMenuOpen = false;
+      function updateNavbar() {
+        // Navbar always white — just handle mobile menu open state
+        if (mobileMenuOpen) {
+          navbar.classList.add('shadow-[0_4px_12px_rgba(0,0,0,0.08)]');
+        } else {
+          navbar.classList.remove('shadow-[0_4px_12px_rgba(0,0,0,0.08)]');
+        }
+      }
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenuOpen = !mobileMenuOpen;
+          mobileMenu.classList.toggle('hidden', !mobileMenuOpen);
+          if (mobileMenuIcon) {
+            if (mobileMenuOpen) {
+              mobileMenuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            } else {
+              mobileMenuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }
+          }
+          updateNavbar();
+        });
+      }
+      if (mobileMenu) {
+        mobileMenu.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mobileMenuOpen = false;
+            mobileMenu.classList.add('hidden');
+            if (mobileMenuIcon) {
+              mobileMenuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }
+            updateNavbar();
+          });
+        });
+      }
+      updateNavbar();
+    })();
+// Accordion Logic
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const faqItem = button.closest('.faq-item');
+        const icon = button.querySelector('i');
+        const isActive = faqItem.classList.contains('faq-active');
+        // Close all items
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('faq-active');
+          const toggle = item.querySelector('.faq-toggle i');
+          if (toggle) toggle.style.transform = 'rotate(0deg)';
+        });
+        // Toggle selected item
+        if (!isActive) {
+          faqItem.classList.add('faq-active');
+          icon.style.transform = 'rotate(45deg)';
+        } else {
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+    console.log("Arkiolabs landing page loaded with dynamic scroll navbar and live WebGL background.");
+  </script>
+</body>
+</html>
