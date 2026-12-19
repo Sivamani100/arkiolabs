@@ -1,308 +1,20 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <!-- Redirect to /app/ if URL contains auth hash or query parameters (e.g. magic link or OAuth callback) -->
-  <script>
-    if (window.location.hash && (window.location.hash.includes('access_token') || window.location.hash.includes('recovery') || window.location.hash.includes('error='))) {
-      window.location.href = '/app/' + window.location.hash;
-    } else if (window.location.search && (window.location.search.includes('code=') || window.location.search.includes('type=recovery') || window.location.search.includes('error='))) {
-      window.location.href = '/app/' + window.location.search + window.location.hash;
-    }
-
-    // Clean up any old root service worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(registrations) {
-        for (let registration of registrations) {
-          if (registration.scope === window.location.origin + '/') {
-            registration.unregister().then(function(success) {
-              if (success) {
-                console.log('Unregistered root service worker');
-              }
-            });
-          }
-        }
-      });
-    }
-  </script>
-  <!-- Primary Meta Tags -->
-  <title>Arkiolabs — Premium Mobile App Development Studio</title>
-  <meta name="title" content="Arkiolabs — Mobile App & Brand Influencer Marketing Marketplace">
-  <meta name="description" content="Arkiolabs is a premium mobile app development studio building exclusively native and cross-platform iOS and Android applications. No websites. No web apps. Pure mobile excellence.">
-  <meta name="keywords" content="arkiolabs, mobile app development, iOS app development, Android app development, Flutter app development, React Native, cross-platform mobile apps, mobile app studio, app agency, Swift development, Kotlin development, milestone escrow, mobile app design, app store submission, mobile backend, Firebase, Supabase, app development company">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  <meta name="author" content="Arkiolabs Team">
-  <meta name="revisit-after" content="7 days">
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://arkiolabs.com/">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://arkiolabs.com/">
-  <meta property="og:title" content="Arkiolabs — Mobile App & Brand Influencer Marketing Marketplace">
-  <meta property="og:description" content="Arkiolabs is a premium mobile app development studio building exclusively native and cross-platform iOS and Android applications. No websites. No web apps. Pure mobile excellence.">
-  <meta property="og:image" content="https://arkiolabs.com/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="Arkiolabs">
-  <meta property="og:locale" content="en_IN">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@arkiolabs">
-  <meta name="twitter:title" content="Arkiolabs — Mobile App & Brand Influencer Marketing Marketplace">
-  <meta name="twitter:description" content="Arkiolabs is a premium mobile app development studio building exclusively native and cross-platform iOS and Android applications. No websites. No web apps. Pure mobile excellence.">
-  <meta name="twitter:image" content="https://arkiolabs.com/twitter-card.png">
-
-  <!-- App Store Links -->
-  <meta name="apple-itunes-app" content="app-id=YOUR_APP_STORE_ID">
-  <meta name="google-play-app" content="app-id=com.arkiolabs.studio">
-
-  <!-- Mobile -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#256de8">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Arkiolabs",
-    "alternateName": [
-      "Arkiolabs App",
-      "Arkiolabs iOS Development",
-      "Arkiolabs Android Development",
-      "Arkiolabs Cross-Platform Apps"
-    ],
-    "description": "Arkiolabs is a premium mobile app development studio. We build exclusively native and cross-platform mobile applications — iOS, Android, and Flutter — with milestone-based escrow payments and 100% client code ownership.",
-    "applicationCategory": "BusinessApplication, DeveloperApplication",
-    "applicationSubCategory": "Mobile App Development Studio",
-    "operatingSystem": "Android, iOS, Web, Windows, macOS, Linux",
-    "url": "https://arkiolabs.com",
-    "downloadUrl": "https://arkiolabs.com",
-    "installUrl": "https://arkiolabs.com",
-    "screenshot": [
-      "https://arkiolabs.com/screenshots/discover.png",
-      "https://arkiolabs.com/screenshots/chat.png",
-      "https://arkiolabs.com/screenshots/map.png"
-    ],
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "124"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "Arkiolabs Team",
-      "url": "https://linkedin.com/company/arkiolabs",
-      "jobTitle": "Founder & CEO",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Arkiolabs"
-      }
-    },
-    "featureList": [
-      "iOS App Development",
-      "Android App Development",
-      "Real-time Chat",
-      "Cross-Platform Flutter Apps",
-      "Cloud Backend Integration",
-      "App Store Submission",
-      "Milestone Escrow Payments",
-      "QA Testing Pipelines",
-      "Push Notifications",
-      "Source Code Ownership",
-      "Escrow Payments"
-    ],
-    "keywords": "promo, influencer, brand, promo app, promo influencer, promo brand, arkiolabs, promo creator, promo marketplace, app projects app, influencer marketing app, brand creator collaboration, mobile app studio India, find influencers"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Arkiolabs",
-    "legalName": "Arkiolabs",
-    "url": "https://arkiolabs.com",
-    "logo": "https://arkiolabs.com/logo.png",
-    "description": "Arkiolabs is a direct mobile app development studio connecting brands and mobile app clients.",
-    "foundingDate": "2026",
-    "founder": {
-      "@type": "Person",
-      "name": "Arkiolabs Team",
-      "age": "18",
-      "description": "Premium Mobile App Development Studio"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Remote",
-      "addressRegion": "Global",
-      "addressCountry": "IN"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "email": "hello@arkiolabs.com",
-      "contactType": "customer support"
-    },
-    "sameAs": [
-      "https://www.linkedin.com/company/arkiolabs",
-      "https://www.instagram.com/arkiolabs",
-      "https://twitter.com/arkiolabs",
-      "https://arkiolabs.com",
-      "https://www.producthunt.com/posts/arkiolabs"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Arkiolabs",
-    "url": "https://arkiolabs.com",
-    "description": "Free creator and brand mobile app development studio",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://arkiolabs.com/search?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is Arkiolabs?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Arkiolabs is a premium mobile app studio where brands post project milestones and mobile app clients discover deals, apply, and collaborate directly. It is available on Android, iOS, and Web at arkiolabs.com."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does Arkiolabs work for brands?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Brands build a campaign card with their budget, niche requirements, and platform preferences. They receive direct creator applications, shortlist/hire creators, secure the budget in escrow, and chat with creators directly using in-app tools."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does Arkiolabs work for influencers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Influencers connect their social profiles to build their Arkiolabs Page, browse active project milestones, filter deals by rate or location, and apply directly to brands. Secured escrow holds guarantee payouts upon verified deliverable approval."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is Arkiolabs free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, Arkiolabs is completely free for both brands and influencers. There are no subscriptions, in-app purchases, or hidden fees."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What platforms is Arkiolabs available on?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Arkiolabs is available on Android, iOS, Web, Windows, macOS, and Linux. The web portal is accessible at arkiolabs.com."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Who built the Arkiolabs app?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Arkiolabs was built by Arkiolabs Team, an 18-year-old Computer Science student from Rajamundry, Andhra Pradesh, India, studying at Godavari Global University."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a Campaign Card at Arkiolabs?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A Campaign Card is a structured brand deal listing containing description, target demographics, hashtags, platform preferences, and budgets that creators can swipe or apply to directly."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Arkiolabs have a Linktree alternative?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, Arkiolabs offers 'Arkiolabs Page', a free link-in-bio page feature at arkiolabs.com/@username where influencers can showcase linked socials, portfolios, and details."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is Arkiolabs different from other mobile app development studios?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Arkiolabs is a direct brand-creator app with no intermediaries. It integrates real-time chat, escrow payments, dispute mediation, map-based brand discovery, and leaderboard ranks."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What social platforms does Arkiolabs support?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Arkiolabs supports Instagram, YouTube, TikTok, Twitter/X, LinkedIn, and Snapchat with automatic follower sync capabilities."
-        }
-      }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://arkiolabs.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Features",
-        "item": "https://arkiolabs.com/features"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Pricing",
-        "item": "https://arkiolabs.com/pricing"
-      }
-    ]
-  }
-  </script>
-  <!-- Primary Meta Tags -->
-  <!-- Canonical URL -->
-  <!-- Open Graph / Facebook -->
-  <!-- Twitter Card -->
-  <!-- App Store Links -->
-  <!-- Mobile -->
   <meta charset="UTF-8">
-  <!-- SEO Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behards — B2B Software Solutions for Companies, Schools &amp; Offices</title>
+  <meta name="description" content="Behards, backed by Gateway Technologies, builds clean B2B software solutions for companies, schools, and offices—unifying attendance, billing, portals, and reporting.">
+  <meta name="theme-color" content="#209830">
+  <link rel="icon" type="image/png" href="assets/behards-logo.png">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=My+Soul&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tailwind Configuration -->
   <script>
     tailwind.config = {
       theme: {
@@ -310,25 +22,15 @@
           fontFamily: {
             sans: ['"Neue Montreal"', 'Inter', 'sans-serif'],
             display: ['"Neue Montreal"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            brandBg: '#FFFFFF',
-            brandPurple: '#256de8',
-            brandPink: '#EC4899',
-            brandMuted: '#6B7280',
-            brandCard: 'rgba(0, 0, 0, 0.01)',
-            brandBorder: 'rgba(0, 0, 0, 0.05)',
-          },
-          boxShadow: {
-            glow: '0 0 30px rgba(0, 0, 0, 0.05)',
-            glowPink: '0 0 30px rgba(0, 0, 0, 0.03)',
           }
         }
       }
     }
   </script>
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     @font-face {
       font-family: 'Neue Montreal';
@@ -344,485 +46,1120 @@
       font-style: normal;
       font-display: swap;
     }
-    body {
+    html, body {
       background-color: #FFFFFF;
       color: #171717;
       overflow-x: hidden;
-      font-family: 'Neue Montreal', sans-serif;
+      font-family: 'Neue Montreal', 'Inter', sans-serif;
     }
-    /* Scrollbar Styling */
-    ::-webkit-scrollbar {
-      width: 8px;
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFFFF; }
+    ::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D1D5DB; }
+
+    .logo-on-dark {
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
     }
-    ::-webkit-scrollbar-track {
-      background: #FFFFFF;
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    ::-webkit-scrollbar-thumb {
-      background: #E5E7EB;
-      border-radius: 4px;
+    .panel-fade {
+      animation: panelFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #D1D5DB;
+
+    input[type="range"].behards-slider {
+      accent-color: #209830;
     }
-    /* Glassmorphism Class */
-    .glass {
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(0, 0, 0, 0.05);
-    }
-    .glass-hover:hover {
-      border-color: rgba(0, 0, 0, 0.08);
-      background: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.03);
-    }
-    /* Smooth Drift for Background Glows */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-20px) scale(1.05); }
-    }
-    .floating-glow {
-      animation: floatSlow 8s infinite alternate ease-in-out;
-    }
-    /* Accordion Custom Transitions */
+
     .faq-content {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.3s ease-out;
     }
     .faq-active .faq-content {
-      max-height: 200px;
+      max-height: 260px;
     }
-    /* Infinite Logo Ticker Styles */
-    @keyframes ticker {
+    @keyframes brandsMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .ticker-track {
+    .brands-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .brands-track {
       display: flex;
       width: max-content;
-      animation: ticker 35s linear infinite;
+      animation: brandsMarquee 32s linear infinite;
+    }
+    .brands-track:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-fade, .brands-track { animation: none !important; }
     }
   </style>
 </head>
-<body class="relative min-h-screen">
-  <!-- ================= NAVBAR ================= -->
-    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white border-b border-black/[0.06] shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" id="nav-logo" class="text-3xl font-semibold tracking-tight flex items-center gap-0.5 text-[#171717] transition-colors duration-300" style="font-family: 'My Soul', cursive;">
-        Arkiolabs<span class="text-[#256de8] font-bold text-4xl">.</span>
+<body class="relative min-h-screen bg-white text-[#171717]">
+
+  <!-- ================= NAVBAR (CENTERED NAVIGATION LINKS) ================= -->
+  <nav id="navbar" data-navbar-mode="hero" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent border-b border-transparent">
+    <div class="relative max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Left: Bare Transparent Logo (Zero White Box Background) -->
+      <a href="index.html" id="nav-logo" class="inline-flex items-center focus:outline-none z-10">
+        <img src="assets/behards-logo.png" alt="Behards" class="h-9 w-auto logo-on-dark">
       </a>
-      <!-- Action Buttons -->
-      <div id="nav-links" class="hidden md:flex items-center gap-6">
-        <a href="about.html" id="nav-about" class="text-[14px] font-medium text-[#171717]/60 hover:text-[#171717] transition-colors duration-300">
-          About us
-        </a>
-        <a href="features.html" id="nav-capabilities" class="text-[14px] font-medium text-[#171717]/60 hover:text-[#171717] transition-colors duration-300">Capabilities
-        </a>
-        <a href="contact.html" id="nav-cta" class="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-[13px] font-medium hover:bg-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-sm">Start a Project
-          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+
+      <!-- Center: Dead-Center Navigation Links -->
+      <div id="nav-links" class="hidden lg:flex items-center gap-6 md:absolute md:left-1/2 md:-translate-x-1/2 whitespace-nowrap">
+        <a href="solutions.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">Solutions</a>
+        <a href="how-it-works.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">How It Works</a>
+        <a href="partnerships.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">Partnerships</a>
+        <a href="blog.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">Blog</a>
+        <a href="faq.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">FAQ</a>
+        <a href="about.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">About</a>
+        <a href="contact.html" class="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors duration-300">Contact</a>
       </div>
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center text-[#171717] focus:outline-none transition-colors duration-300" aria-label="Toggle Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-    </div>
-    <!-- Mobile Menu Drawer (Slide down) -->
-    <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-black/[0.05] shadow-lg flex flex-col px-6 py-6 gap-4 z-40">
-      <a href="about.html" class="text-[16px] font-medium text-[#171717]/85 hover:text-[#171717] transition-colors py-2 border-b border-black/[0.03]">
-          About us
-        </a>
-      <a href="features.html" class="text-[16px] font-medium text-[#171717]/85 hover:text-[#171717] transition-colors py-2 border-b border-black/[0.03]">Capabilities
-        </a>
-      <a href="contact.html" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-full bg-[#256de8] text-white text-[14px] font-medium hover:bg-[#256de8]/90 transition-all shadow-sm mt-2 w-full">Start a Project
+
+      <!-- Right: CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3 z-10">
+        <a href="contact.html" id="nav-cta" class="hidden sm:inline-flex group items-center justify-center px-5 py-2.5 rounded-full bg-white text-[#171717] text-[13px] font-medium hover:bg-[#F8C800] hover:scale-[1.02] active:scale-[0.98] transition-all gap-1.5 shadow-sm">
+          Book a Demo
           <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+
+        <button id="mobile-menu-btn" type="button" class="lg:hidden flex items-center justify-center p-2 rounded-xl border border-white/25 bg-white/10 text-white focus:outline-none transition-colors duration-300" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full max-h-[calc(100vh-5rem)] overflow-y-auto bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-lg flex flex-col px-6 py-6 gap-3.5 z-40">
+      <a href="solutions.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">Solutions</a>
+      <a href="how-it-works.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">How It Works</a>
+      <a href="partnerships.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">Partnerships</a>
+      <a href="blog.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">Blog</a>
+      <a href="faq.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">FAQ &amp; Doubts</a>
+      <a href="about.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">About</a>
+      <a href="contact.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] transition-colors py-1.5 border-b border-black/[0.04]">Contact</a>
+      <a href="contact.html" class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#209830] text-white text-[14px] font-medium hover:bg-[#197e26] transition-all gap-1.5 shadow-sm mt-2 w-full">
+        Book a Demo
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </nav>
-  <!-- ================= HERO SECTION ================= -->
-  <section class="relative z-10 pt-32 pb-20 md:pt-40 md:pb-28 px-6 flex flex-col items-center text-center max-w-7xl mx-auto">
-    <!-- Glowing eyebrow pill -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 border border-black/10 mb-6">
-      <span class="w-1.5 h-1.5 rounded-full bg-[#256de8]"></span>
-      <span class="text-[11px] font-medium tracking-[0.08em] text-[#171717]/60 uppercase">Elite mobile-only app studio</span>
+
+  <!-- ================= HERO SECTION (FULL-SCREEN 100VH 2-COLOR WEBGL ANIMATION + GATEWAY + REAL INDIAN BRANDS) ================= -->
+  <section class="relative overflow-hidden bg-[#060b08] min-h-screen md:h-screen md:min-h-[700px] md:max-h-[980px] pt-24 pb-12 md:pt-24 md:pb-16 flex flex-col justify-between text-center">
+    <div class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true">
+      <canvas class="behards-webgl-canvas w-full h-full block" data-bg-mode="aurora"></canvas>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_62%_50%_at_50%_40%,rgba(6,11,8,0.42)_0%,transparent_100%)]"></div>
+      <div class="absolute bottom-0 left-0 w-full h-10 bg-gradient-to-t from-white via-white/30 to-transparent"></div>
     </div>
-    <!-- Main Heading -->
-    <h1 class="text-4xl sm:text-6xl md:text-[72px] font-medium tracking-[-0.02em] leading-[1.05] max-w-4xl mb-8 text-[#171717]">
-      Mobile app delivery that delivers results in <span class="text-[#EC4899]/90">days, not quarters.</span>
-    </h1>
-    <!-- Subtext -->
-    <p class="text-sm sm:text-base md:text-[17px] text-[#171717]/60 max-w-2xl leading-[1.4] mb-12">
-      Swift, Kotlin, Flutter — matched perfectly to your vision. No bloated agencies. No endless revisions. Build, test, and ship your mobile app with milestone-backed delivery.
-    </p>
-    <!-- CTAs -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-      <a href="contact.html" class="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#171717] text-sm font-medium text-white hover:bg-black hover:scale-[1.02] active:scale-[0.98] transition-all gap-2 shadow-sm">
-        Start a Project
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"><path d="M1.5 6H10.5M10.5 6L6 1.5M10.5 6L6 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="leaderboard.html" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-black/15 text-sm font-medium text-[#171717] hover:bg-black/5 active:scale-[0.98] transition-all">
-        View Our Work
-      </a>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 my-auto py-4 sm:py-2 flex flex-col items-center">
+      <!-- Clean Frameless Powered By Attribution (Zero Glass Box) -->
+      <div class="inline-flex items-center gap-2 sm:gap-2.5 mb-4 sm:mb-5">
+        <span class="text-[10px] sm:text-[11px] font-medium tracking-[0.08em] text-white/80 uppercase">Powered by</span>
+        <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-5 sm:h-6 w-auto">
+      </div>
+
+      <h1 class="text-[32px] sm:text-5xl md:text-[58px] font-medium tracking-[-0.025em] leading-[1.08] max-w-4xl mb-4 text-white">
+        We build software solutions for <span class="text-[#F8C800]">B2B companies &amp; offices.</span>
+      </h1>
+
+      <p class="text-sm sm:text-base md:text-[16px] text-white/85 max-w-2xl leading-[1.55] mb-6">
+        Behards unifies corporate operations, school campus ERPs, and smart office workflows into one reliable cloud suite—backed by Gateway Web Technologies.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+        <a href="contact.html" class="group w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-full bg-white text-sm font-medium text-[#171717] hover:bg-[#F8C800] hover:scale-[1.02] active:scale-[0.98] transition-all gap-2 shadow-sm">
+          Request a Demo
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"><path d="M1.5 6H10.5M10.5 6L6 1.5M10.5 6L6 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#sectors" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-full border border-white/25 text-sm font-medium text-white hover:bg-white/10 active:scale-[0.98] transition-all backdrop-blur-sm">
+          Explore
+        </a>
+      </div>
     </div>
-  </section>
-  <!-- ================= FEATURES GRID ================= -->
-  <section id="features" class="relative z-10 py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-black/5">
-    <div class="text-center mb-20">
-      <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] mb-6 text-[#171717]">Our Mobile-Only Capabilities</h2>
-      <p class="text-[#171717]/60 max-w-xl mx-auto font-normal text-sm leading-relaxed">We build nothing but mobile apps. Every engineer, every process, every tool is optimized for iOS and Android excellence.</p>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Feature Card 1 -->
-      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
-            <i data-lucide="search" class="w-4.5 h-4.5"></i>
+
+    <!-- Clean Infinite Scrolling Official Indian Brands Strip Well Above Fade Edge -->
+    <div id="our-brands" class="relative z-10 w-full pt-2 pb-2">
+      <p class="text-center text-[11px] font-medium uppercase tracking-[0.14em] text-white/75 mb-3.5">Our Brands</p>
+      <div class="max-w-6xl mx-auto overflow-hidden brands-mask">
+        <div class="brands-track items-center text-white">
+          <!-- Group 1 (Verified Official Indian Brand SVGs) -->
+          <div class="flex items-center gap-8 sm:gap-12 md:gap-16 px-4 sm:px-8 shrink-0">
+            <img src="assets/brands/infosys.svg" alt="Infosys" class="h-6 sm:h-7 w-auto opacity-85 hover:opacity-100 transition-opacity">
+            <div class="flex items-center gap-2 opacity-85 hover:opacity-100 transition-opacity">
+              <img src="assets/brands/tata.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold tracking-[0.18em]">TATA</span>
+            </div>
+            <img src="assets/brands/tcs.svg" alt="Tata Consultancy Services" class="h-6 sm:h-7 w-auto opacity-85 hover:opacity-100 transition-opacity">
+            <img src="assets/brands/wipro.svg" alt="Wipro" class="h-8 sm:h-9 w-auto opacity-85 hover:opacity-100 transition-opacity">
+            <img src="assets/brands/zoho.svg" alt="Zoho" class="h-6 sm:h-7 w-auto opacity-85 hover:opacity-100 transition-opacity">
+            <div class="flex items-center gap-2 opacity-85 hover:opacity-100 transition-opacity">
+              <img src="assets/brands/razorpay.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold italic tracking-tight">Razorpay</span>
+            </div>
+            <img src="assets/brands/paytm.svg" alt="Paytm" class="h-5 sm:h-6 w-auto opacity-85 hover:opacity-100 transition-opacity">
+            <img src="assets/brands/zomato.svg" alt="Zomato" class="h-5 w-auto opacity-85 hover:opacity-100 transition-opacity">
+            <div class="flex items-center gap-1.5 opacity-85 hover:opacity-100 transition-opacity">
+              <img src="assets/brands/swiggy.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold tracking-tight">Swiggy</span>
+            </div>
+            <div class="flex items-center gap-2 opacity-85 hover:opacity-100 transition-opacity">
+              <img src="assets/brands/airtel.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold lowercase tracking-tight">airtel</span>
+            </div>
           </div>
-          <h3 class="text-lg font-medium mb-2 text-[#171717]">iOS Native Development</h3>
-          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Swift, SwiftUI, UIKit, CoreData, on-device AI. Built exclusively for Apple's ecosystem with App Store submission handled end-to-end.</p>
-        </div>
-        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
-          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </div>
-      </div>
-      <!-- Feature Card 2 -->
-      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
-            <i data-lucide="briefcase" class="w-4.5 h-4.5"></i>
+
+          <!-- Group 2 (Seamless Loop Copy) -->
+          <div class="flex items-center gap-8 sm:gap-12 md:gap-16 px-4 sm:px-8 shrink-0" aria-hidden="true">
+            <img src="assets/brands/infosys.svg" alt="" class="h-6 sm:h-7 w-auto opacity-85">
+            <div class="flex items-center gap-2 opacity-85">
+              <img src="assets/brands/tata.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold tracking-[0.18em]">TATA</span>
+            </div>
+            <img src="assets/brands/tcs.svg" alt="" class="h-6 sm:h-7 w-auto opacity-85">
+            <img src="assets/brands/wipro.svg" alt="" class="h-8 sm:h-9 w-auto opacity-85">
+            <img src="assets/brands/zoho.svg" alt="" class="h-6 sm:h-7 w-auto opacity-85">
+            <div class="flex items-center gap-2 opacity-85">
+              <img src="assets/brands/razorpay.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold italic tracking-tight">Razorpay</span>
+            </div>
+            <img src="assets/brands/paytm.svg" alt="" class="h-5 sm:h-6 w-auto opacity-85">
+            <img src="assets/brands/zomato.svg" alt="" class="h-5 w-auto opacity-85">
+            <div class="flex items-center gap-1.5 opacity-85">
+              <img src="assets/brands/swiggy.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold tracking-tight">Swiggy</span>
+            </div>
+            <div class="flex items-center gap-2 opacity-85">
+              <img src="assets/brands/airtel.svg" alt="" class="h-5 sm:h-6 w-auto">
+              <span class="text-sm sm:text-base font-bold lowercase tracking-tight">airtel</span>
+            </div>
           </div>
-          <h3 class="text-lg font-medium mb-2 text-[#171717]">Android Native Development</h3>
-          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Kotlin, Jetpack Compose, Coroutines, Material Design 3. Native Android that feels fast, beautiful, and completely at home on every device.</p>
-        </div>
-        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
-          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </div>
-      </div>
-      <!-- Feature Card 3 -->
-      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
-            <i data-lucide="message-square" class="w-4.5 h-4.5"></i>
-          </div>
-          <h3 class="text-lg font-medium mb-2 text-[#171717]">Cross-Platform Apps</h3>
-          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Flutter and React Native — one codebase, two stores. We extract maximum performance without sacrificing the native feel your users expect.</p>
-        </div>
-        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
-          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </div>
-      </div>
-      <!-- Feature Card 4 -->
-      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
-            <i data-lucide="bar-chart-3" class="w-4.5 h-4.5"></i>
-          </div>
-          <h3 class="text-lg font-medium mb-2 text-[#171717]">Cloud &amp; Backend</h3>
-          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Supabase, Firebase, Node.js. Real-time sync, offline-first architecture, secure auth, and scalable APIs purpose-built for mobile workloads.</p>
-        </div>
-        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
-          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </div>
-      </div>
-      <!-- Feature Card 5 -->
-      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
-            <i data-lucide="shield" class="w-4.5 h-4.5"></i>
-          </div>
-          <h3 class="text-lg font-medium mb-2 text-[#171717]">Milestone Escrow</h3>
-          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">Your budget is locked per sprint and released only when your milestone passes QA review. No ghosting. No overcharges. 100% accountability.</p>
-        </div>
-        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer">
-          Learn more <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-        </div>
-      </div>
-      <!-- Feature Card 6 -->
-      <div class="bg-black/[0.01] border border-black/5 hover:border-black/10 hover:bg-black/[0.03] rounded-2xl p-8 transition-all duration-300 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-black/5 bg-black/5 flex items-center justify-center text-[#171717] mb-6">
-            <i data-lucide="trophy" class="w-4.5 h-4.5"></i>
-          </div>
-          <h3 class="text-lg font-medium mb-2 text-[#171717]">App Performance Tracking</h3>
-          <p class="text-[#171717]/60 text-[13px] leading-relaxed font-normal">We publicly track every app we've shipped — store ratings, MAU growth, and crash-free rates. Radical transparency, client-approved metrics.</p>
-        </div>
-        <div class="mt-6 flex items-center gap-1.5 text-xs font-semibold text-black/40 hover:text-black transition-colors cursor-pointer" onclick="window.location.href='/leaderboard'">
-          View Apps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
         </div>
       </div>
     </div>
   </section>
-  <!-- ================= PERFORMANCE & IMPACT (CASE STUDY) ================= -->
-  <section id="metrics" class="relative z-10 py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-black/5">
-    <div class="text-center mb-20">
-      <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] mb-6 text-[#171717]">Built for Intent & Impact</h2>
-      <p class="text-[#171717]/60 max-w-xl mx-auto font-normal text-sm leading-relaxed">We ship apps, not excuses. Every project tracked, every milestone accountable, every deliverable production-ready.</p>
-    </div>
-    <!-- Case Study Grid layout -->
-    <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-      <!-- Quote block (left) -->
-      <div class="lg:col-span-7 bg-black/[0.01] border border-black/5 rounded-2xl p-8 md:p-12 flex flex-col justify-between relative overflow-hidden">
-        <!-- Subtle back glow -->
-        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-[#256de8]/3 rounded-full filter blur-[60px] pointer-events-none"></div>
-        <div>
-          <i data-lucide="quote" class="w-10 h-10 text-black/10 mb-8"></i>
-          <p class="text-lg md:text-xl leading-relaxed text-[#171717] font-normal mb-8">
-            "What Arkiolabs builds is the operating system of our mobile business. They delivered our iOS app in 6 weeks, under budget, with zero revisions needed. The code quality was exceptional."
+
+  <!-- ================= SECTION 1 (PURE WHITE #FFFFFF): INTERACTIVE SECTOR WORKSPACE SHOWCASE ================= -->
+  <section id="sectors" class="relative z-10 py-28 md:py-36 px-6 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#209830]/10 text-[#209830] text-[11px] font-semibold uppercase tracking-wider mb-4">
+            Interactive Workspace Preview
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#171717] mb-4">
+            See how Behards adapts to every institution
+          </h2>
+          <p class="text-[#171717]/65 text-sm sm:text-base leading-relaxed">
+            Switch between Companies, Schools, and Offices below to preview the dedicated dashboards, workflows, and daily controls built for your team.
           </p>
         </div>
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-full border border-black/10 bg-black/5 flex items-center justify-center font-semibold text-[#171717]">
-            SJ
+
+        <!-- Interactive Switcher Tabs -->
+        <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Choose sector workspace">
+          <button type="button" data-sector-btn="companies" aria-selected="true" class="sector-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#209830] text-white shadow-sm transition-all cursor-pointer">
+            For Companies
+          </button>
+          <button type="button" data-sector-btn="schools" aria-selected="false" class="sector-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-black/10 text-[#171717]/70 hover:text-[#171717] transition-all cursor-pointer">
+            For Schools
+          </button>
+          <button type="button" data-sector-btn="offices" aria-selected="false" class="sector-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-black/10 text-[#171717]/70 hover:text-[#171717] transition-all cursor-pointer">
+            For Offices
+          </button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Column: Live Visual Product Showcase Images -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-black/[0.08] bg-[#F8F9F8] shadow-[0_24px_60px_-20px_rgba(23,23,23,0.12)]">
+          <img data-sector-img="companies" src="assets/showcase-companies.jpg" alt="Behards Company Operations B2B Dashboard" class="w-full h-auto block object-cover aspect-[16/9]">
+          <img data-sector-img="schools" src="assets/showcase-schools.jpg" alt="Behards School and Campus ERP Tablet Interface" class="hidden w-full h-auto block object-cover aspect-[16/9]">
+          <img data-sector-img="offices" src="assets/showcase-offices.jpg" alt="Behards Office Visitor Check-In and Facility Workspace" class="hidden w-full h-auto block object-cover aspect-[16/9]">
+        </div>
+
+        <!-- Right Column: Interactive Sector Workflow Details -->
+        <div class="lg:col-span-5">
+          <!-- Companies Details -->
+          <div data-sector-view="companies" class="panel-fade space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#209830]/10 text-[#209830] text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#209830]"></span>
+              Corporate &amp; B2B Operations
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-medium text-[#171717] tracking-tight">
+              Run teams, rosters, and invoicing in one clean loop.
+            </h3>
+            <p class="text-sm text-[#171717]/65 leading-relaxed">
+              Give directors and department managers live visibility into workforce shifts, B2B quotations, GST invoices, and branch-wide deliverables without endless spreadsheets.
+            </p>
+            <div class="space-y-3 pt-1">
+              <div class="p-4 rounded-2xl bg-[#F3F7F4] border border-[#209830]/15 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#209830] text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="users" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">HR &amp; Shift Rosters</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Live check-ins, leave approvals &amp; monthly payroll-ready sheets.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/45 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#F8C800] text-[#171717] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="receipt" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Verified B2B Invoicing</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Automated recurring billing, client ledgers &amp; payment tracking.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F3F7F4] border border-[#209830]/15 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#209830] text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Multi-Branch Analytics</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Instant departmental KPIs consolidated for leadership.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="solutions.html#companies" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#209830] hover:bg-[#197e26] text-white text-xs sm:text-sm font-semibold transition-all">
+                Explore Company Suite <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
-          <div>
-            <h4 class="font-medium text-sm text-[#171717]">Rajan Mehta</h4>
-            <span class="text-xs text-black/45">Co-Founder @ Wavepath Health</span>
+
+          <!-- Schools Details -->
+          <div data-sector-view="schools" class="hidden space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F8C800]/30 text-[#171717] text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#F8C800] ring-1 ring-black/20"></span>
+              Schools, Colleges &amp; Campuses
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-medium text-[#171717] tracking-tight">
+              Admissions, classroom roll call &amp; fee receipts simplified.
+            </h3>
+            <p class="text-sm text-[#171717]/65 leading-relaxed">
+              Connect principals, teachers, finance desks, and parents inside one fast portal covering attendance percentages, timetables, marksheets, and term fees.
+            </p>
+            <div class="space-y-3 pt-1">
+              <div class="p-4 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/50 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#F8C800] text-[#171717] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="graduation-cap" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Digital Admissions &amp; Directory</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Clean student profiles, class allocations &amp; academic history.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F3F7F4] border border-[#209830]/15 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#209830] text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Instant Fee Receipts &amp; Ledgers</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Automated due alerts, concession tracking &amp; PDF fee receipts.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/50 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#F8C800] text-[#171717] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="calendar-check" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Timetables, Exams &amp; Parents</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Period-wise attendance, report cards &amp; official parent notices.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="solutions.html#schools" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F8C800] hover:bg-[#e5b800] text-[#171717] text-xs sm:text-sm font-bold transition-all">
+                Explore Campus ERP <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Offices Details -->
+          <div data-sector-view="offices" class="hidden space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#209830]/10 text-[#209830] text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#209830]"></span>
+              Modern Offices &amp; Workplaces
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-medium text-[#171717] tracking-tight">
+              Seamless visitor check-ins, room bookings &amp; IT asset logs.
+            </h3>
+            <p class="text-sm text-[#171717]/65 leading-relaxed">
+              Upgrade front-desk paper registers into instant QR guest passes, eliminate double-booked boardrooms, and keep every laptop or access badge accounted for.
+            </p>
+            <div class="space-y-3 pt-1">
+              <div class="p-4 rounded-2xl bg-[#F3F7F4] border border-[#209830]/15 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#209830] text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="badge-check" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">QR Visitor &amp; Reception Desk</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Instant host pings, digital guest badges &amp; visit logs.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/45 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#F8C800] text-[#171717] flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="door-open" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Boardroom &amp; Desk Booking</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Conflict-free meeting calendars across floors and teams.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F3F7F4] border border-[#209830]/15 flex items-start gap-3">
+                <span class="w-7 h-7 rounded-lg bg-[#209830] text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="laptop" class="w-4 h-4"></i></span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">IT Assets &amp; Helpdesk SLAs</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Hardware issuance records paired with maintenance tickets.</p>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="solutions.html#offices" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#209830] hover:bg-[#197e26] text-white text-xs sm:text-sm font-semibold transition-all">
+                Explore Office Systems <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
-      <!-- Metric block (right) -->
-      <div class="lg:col-span-5 bg-black/[0.01] border border-black/5 rounded-2xl p-8 md:p-12 flex flex-col justify-center items-center text-center relative overflow-hidden">
-        <div class="absolute -left-20 -top-20 w-80 h-80 bg-[#256de8]/3 rounded-full filter blur-[60px] pointer-events-none"></div>
-        <span class="text-6xl md:text-7xl font-semibold tracking-tight text-[#256de8] mb-4">6 Weeks</span>
-        <h3 class="text-xl font-medium mb-2 text-[#171717]">Average App-to-Store Timeline</h3>
-        <p class="text-[#171717]/60 text-sm font-normal leading-relaxed max-w-xs">
-          From scoping and design through QA, TestFlight, and live App Store submission. Delivered with milestone escrow on every sprint.
-        </p>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2 (SOFT SAGE SURFACE #F3F7F4): INTERACTIVE BEFORE / AFTER COMPARISON ================= -->
+  <section id="features" class="relative z-10 py-28 md:py-36 px-6 bg-[#F3F7F4] border-y border-black/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+        <div class="max-w-2xl">
+          <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#209830] mb-3">
+            Compare The Workflow Shift
+          </span>
+          <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#171717] mb-4">
+            Every core workflow, transformed
+          </h2>
+          <p class="text-[#171717]/65 text-sm sm:text-base leading-relaxed">
+            Toggle between fragmented legacy habits and a unified Behards deployment across your daily operations.
+          </p>
+        </div>
+
+        <!-- Interactive Before/After Switch -->
+        <div class="inline-flex p-1.5 rounded-full bg-white border border-black/[0.08] shadow-sm self-start md:self-auto" role="group" aria-label="Compare Manual Workflows vs Behards">
+          <button type="button" data-compare-btn="before" aria-pressed="false" class="compare-btn px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#171717]/65 transition-all cursor-pointer">
+            Manual Spreadsheets
+          </button>
+          <button type="button" data-compare-btn="after" aria-pressed="true" class="compare-btn px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#209830] text-white shadow-sm transition-all cursor-pointer">
+            With Behards
+          </button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white border border-black/[0.06] rounded-2xl p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center">
+                <i data-lucide="users" class="w-4.5 h-4.5"></i>
+              </div>
+              <span data-state="before" class="hidden px-2.5 py-1 rounded-full bg-[#171717]/8 text-[#171717]/75 text-[11px] font-medium">Paper Registers</span>
+              <span data-state="after" class="px-2.5 py-1 rounded-full bg-[#209830]/12 text-[#209830] text-[11px] font-semibold">Live Sync</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2 text-[#171717]">Attendance &amp; Rosters</h3>
+            <p data-state="before" class="hidden text-[#171717]/65 text-[13px] leading-relaxed">
+              Staff sign-in sheets and classroom roll calls sit in separate binders or chats, forcing manual counting at month-end.
+            </p>
+            <p data-state="after" class="text-[#171717]/65 text-[13px] leading-relaxed">
+              Biometric, QR, and mobile check-ins update attendance summaries automatically—ready for payroll and parent reports.
+            </p>
+          </div>
+          <span class="mt-6 text-xs font-medium text-[#209830]">Companies &bull; Schools &bull; Offices</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white border border-black/[0.06] rounded-2xl p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center">
+                <i data-lucide="receipt" class="w-4.5 h-4.5"></i>
+              </div>
+              <span data-state="before" class="hidden px-2.5 py-1 rounded-full bg-[#171717]/8 text-[#171717]/75 text-[11px] font-medium">Delayed Follow-ups</span>
+              <span data-state="after" class="px-2.5 py-1 rounded-full bg-[#F8C800]/30 text-[#171717] text-[11px] font-semibold">Auto Receipts</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2 text-[#171717]">Invoicing &amp; Fee Ledgers</h3>
+            <p data-state="before" class="hidden text-[#171717]/65 text-[13px] leading-relaxed">
+              Finance staff copy amounts manually into documents and chase overdue invoices or term fees across scattered calls.
+            </p>
+            <p data-state="after" class="text-[#171717]/65 text-[13px] leading-relaxed">
+              Generate tax-ready client bills or term fee receipts in seconds with automated dues tracking and ledger reconciliation.
+            </p>
+          </div>
+          <span class="mt-6 text-xs font-medium text-[#171717]/70">B2B Billing &amp; Fee Desk</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white border border-black/[0.06] rounded-2xl p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center">
+                <i data-lucide="building-2" class="w-4.5 h-4.5"></i>
+              </div>
+              <span data-state="before" class="hidden px-2.5 py-1 rounded-full bg-[#171717]/8 text-[#171717]/75 text-[11px] font-medium">Front-Desk Delays</span>
+              <span data-state="after" class="px-2.5 py-1 rounded-full bg-[#209830]/12 text-[#209830] text-[11px] font-semibold">Instant Check-In</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2 text-[#171717]">Visitor &amp; Campus Access</h3>
+            <p data-state="before" class="hidden text-[#171717]/65 text-[13px] leading-relaxed">
+              Visitors wait at reception filling paper logbooks while hosts stay unaware guests have arrived in the lobby.
+            </p>
+            <p data-state="after" class="text-[#171717]/65 text-[13px] leading-relaxed">
+              Self-serve QR passes notify hosts immediately, print digital badges, and maintain searchable visitor audit logs.
+            </p>
+          </div>
+          <span class="mt-6 text-xs font-medium text-[#209830]">Offices &amp; Guarded Campuses</span>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white border border-black/[0.06] rounded-2xl p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center">
+                <i data-lucide="folder-kanban" class="w-4.5 h-4.5"></i>
+              </div>
+              <span data-state="before" class="hidden px-2.5 py-1 rounded-full bg-[#171717]/8 text-[#171717]/75 text-[11px] font-medium">Lost Approvals</span>
+              <span data-state="after" class="px-2.5 py-1 rounded-full bg-[#F8C800]/30 text-[#171717] text-[11px] font-semibold">SLA Tracked</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2 text-[#171717]">Tasks, Assets &amp; Helpdesk</h3>
+            <p data-state="before" class="hidden text-[#171717]/65 text-[13px] leading-relaxed">
+              Laptop allocations, room bookings, and IT maintenance issues disappear inside group messages with no owner.
+            </p>
+            <p data-state="after" class="text-[#171717]/65 text-[13px] leading-relaxed">
+              Every device, meeting room slot, and support ticket is logged with assignees, warranties, and resolution timers.
+            </p>
+          </div>
+          <span class="mt-6 text-xs font-medium text-[#171717]/70">Workplaces &amp; IT Admins</span>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white border border-black/[0.06] rounded-2xl p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center">
+                <i data-lucide="lock" class="w-4.5 h-4.5"></i>
+              </div>
+              <span data-state="before" class="hidden px-2.5 py-1 rounded-full bg-[#171717]/8 text-[#171717]/75 text-[11px] font-medium">Shared Files</span>
+              <span data-state="after" class="px-2.5 py-1 rounded-full bg-[#209830]/12 text-[#209830] text-[11px] font-semibold">Role-Isolated</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2 text-[#171717]">Role-Based Governance</h3>
+            <p data-state="before" class="hidden text-[#171717]/65 text-[13px] leading-relaxed">
+              Sensitive salary, fee, or client spreadsheets get emailed around without version locks or clear change history.
+            </p>
+            <p data-state="after" class="text-[#171717]/65 text-[13px] leading-relaxed">
+              Strict permissions keep directors, teachers, accountants, and reception restricted cleanly to their own scope.
+            </p>
+          </div>
+          <span class="mt-6 text-xs font-medium text-[#209830]">Audit Trail Protected</span>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white border border-black/[0.06] rounded-2xl p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center">
+                <i data-lucide="line-chart" class="w-4.5 h-4.5"></i>
+              </div>
+              <span data-state="before" class="hidden px-2.5 py-1 rounded-full bg-[#171717]/8 text-[#171717]/75 text-[11px] font-medium">Weekly Delays</span>
+              <span data-state="after" class="px-2.5 py-1 rounded-full bg-[#F8C800]/30 text-[#171717] text-[11px] font-semibold">Real-Time KPIs</span>
+            </div>
+            <h3 class="text-lg font-semibold mb-2 text-[#171717]">Executive Reporting</h3>
+            <p data-state="before" class="hidden text-[#171717]/65 text-[13px] leading-relaxed">
+              Leadership waits days for managers to compile manual branch collections, headcounts, and backlog updates.
+            </p>
+            <p data-state="after" class="text-[#171717]/65 text-[13px] leading-relaxed">
+              Consolidate collections, occupancy, attendance, and branch health into live leadership dashboards in real time.
+            </p>
+          </div>
+          <span class="mt-6 text-xs font-medium text-[#171717]/70">Multi-Branch Ready</span>
+        </div>
       </div>
     </div>
   </section>
-  <!-- ================= FAQ SECTION ================= -->
-  <section id="faq" class="relative z-10 py-24 md:py-32 px-6 max-w-7xl mx-auto border-t border-black/5 bg-white">
-    <div class="grid md:grid-cols-[1fr_1.8fr] gap-12 md:gap-16 items-start">
-      <!-- Left Column: Title & CTA -->
-      <div class="sticky top-28 text-center md:text-left">
-        <h2 class="text-4xl sm:text-[48px] font-normal tracking-[-0.02em] leading-[1.1] mb-8 text-[#171717]">
+
+  <!-- ================= SECTION 3 (CLEAN WHITE THEME #FFFFFF): GATEWAY CLOUD ARCHITECTURE INSPECTOR ================= -->
+  <section id="gateway-cloud" class="relative overflow-hidden py-28 md:py-36 px-6 bg-white text-[#171717] border-b border-black/[0.06] scroll-mt-16">
+    <div class="relative z-10 max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F3F7F4] border border-black/[0.07] text-[#209830] text-[11px] font-semibold uppercase tracking-wider mb-4">
+            Cloud Core Architecture
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#171717] mb-4">
+            Engineered &amp; backed by Gateway Web Technologies
+          </h2>
+          <p class="text-[#171717]/65 text-sm sm:text-base leading-relaxed">
+            Click any infrastructure layer below to inspect how Gateway Web Technologies keeps every Behards client workspace fast, encrypted, and resilient.
+          </p>
+        </div>
+        <a href="about.html#gateway" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-black/15 hover:border-[#209830] hover:text-[#209830] text-xs sm:text-sm font-medium text-[#171717] transition-all self-start lg:self-auto">
+          About Gateway <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Interactive Architecture Selector (White Theme) -->
+        <div class="lg:col-span-5 space-y-3" role="tablist" aria-label="Gateway Infrastructure Layers">
+          <button type="button" data-stack-tab="uptime" aria-selected="true" class="stack-tab w-full text-left p-5 rounded-2xl border-2 border-[#209830] bg-[#F3F7F4] shadow-sm transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-[#171717]">01 &bull; Managed 99.9% Cloud Uptime</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#209830]"></span>
+            </div>
+            <p class="text-xs text-[#171717]/65 mt-1.5">Always-on regional hosting built for morning school &amp; office peaks.</p>
+          </button>
+
+          <button type="button" data-stack-tab="backups" aria-selected="false" class="stack-tab w-full text-left p-5 rounded-2xl border border-black/[0.08] bg-white hover:bg-[#F8F9F8] transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-[#171717]">02 &bull; Automated Daily Encrypted Backups</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F8C800] ring-1 ring-black/15"></span>
+            </div>
+            <p class="text-xs text-[#171717]/65 mt-1.5">Point-in-time institutional recovery with zero manual effort.</p>
+          </button>
+
+          <button type="button" data-stack-tab="rbac" aria-selected="false" class="stack-tab w-full text-left p-5 rounded-2xl border border-black/[0.08] bg-white hover:bg-[#F8F9F8] transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-[#171717]">03 &bull; Role-Based Security &amp; Audit Logs</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#209830]"></span>
+            </div>
+            <p class="text-xs text-[#171717]/65 mt-1.5">Isolated permissions per role with verifiable change trails.</p>
+          </button>
+
+          <button type="button" data-stack-tab="sync" aria-selected="false" class="stack-tab w-full text-left p-5 rounded-2xl border border-black/[0.08] bg-white hover:bg-[#F8F9F8] transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-semibold text-[#171717]">04 &bull; Multi-Branch Sync &amp; Clean Exports</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F8C800] ring-1 ring-black/15"></span>
+            </div>
+            <p class="text-xs text-[#171717]/65 mt-1.5">Connect campuses, offices, and branches under full data ownership.</p>
+          </button>
+        </div>
+
+        <!-- Right Interactive Inspector Panel (Crisp Light Surface) -->
+        <div class="lg:col-span-7 rounded-3xl bg-[#F8F9F8] border border-black/[0.08] p-8 sm:p-10 flex flex-col justify-between shadow-sm">
+          <!-- Panel 1: Uptime -->
+          <div data-stack-panel="uptime" class="panel-fade space-y-6">
+            <div class="flex items-center justify-between gap-4 pb-6 border-b border-black/[0.08]">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#209830]">High-Availability Hosting</span>
+                <h3 class="text-2xl font-medium text-[#171717] mt-1">Managed 99.9% Cloud Availability</h3>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#209830] text-xs font-semibold text-white">SLA Active</span>
+            </div>
+            <p class="text-sm text-[#171717]/70 leading-relaxed">
+              Morning attendance spikes, end-of-month payroll runs, and school fee deadlines never stall. Gateway Web Technologies continuously monitors container health, database load, and edge response times across every tenant.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#209830]">99.9%</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Target Service Uptime</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">&lt;120ms</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Typical Portal Response</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">24/7</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Gateway Ops Monitoring</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Backups -->
+          <div data-stack-panel="backups" class="hidden space-y-6">
+            <div class="flex items-center justify-between gap-4 pb-6 border-b border-black/[0.08]">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#209830]">Zero Data Loss Protection</span>
+                <h3 class="text-2xl font-medium text-[#171717] mt-1">Encrypted Daily Automated Backups</h3>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#F8C800] text-xs font-bold text-[#171717]">TLS + At-Rest</span>
+            </div>
+            <p class="text-sm text-[#171717]/70 leading-relaxed">
+              Every invoice, student academic transcript, HR attendance log, and visitor ledger is encrypted in transit and automatically snapshotted daily so institutional history stays protected against hardware failures.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#209830]">Daily</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Automated Cloud Snapshots</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">TLS 1.3</p>
+                <p class="text-xs text-[#171717]/60 mt-1">End-to-End Transit Encryption</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">100%</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Client Record Ownership</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: RBAC -->
+          <div data-stack-panel="rbac" class="hidden space-y-6">
+            <div class="flex items-center justify-between gap-4 pb-6 border-b border-black/[0.08]">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#209830]">Clean Governance</span>
+                <h3 class="text-2xl font-medium text-[#171717] mt-1">Role-Based Access &amp; Complete Audit Logs</h3>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#209830] text-xs font-semibold text-white">RBAC Enabled</span>
+            </div>
+            <p class="text-sm text-[#171717]/70 leading-relaxed">
+              Give principals, company directors, finance clerks, faculty, and front-desk receptionists exact visibility matched to their responsibility—with timestamped audit logs on approvals and fee edits.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#209830]">Granular</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Department Role Policies</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">Logged</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Every Fee &amp; Approval Edit</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">Isolated</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Branch &amp; Tenant Scoping</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Multi-Branch Sync -->
+          <div data-stack-panel="sync" class="hidden space-y-6">
+            <div class="flex items-center justify-between gap-4 pb-6 border-b border-black/[0.08]">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-[#209830]">Multi-Location Scale</span>
+                <h3 class="text-2xl font-medium text-[#171717] mt-1">Multi-Branch Sync &amp; Clean CSV/Excel Portability</h3>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#F8C800] text-xs font-bold text-[#171717]">API &amp; CSV</span>
+            </div>
+            <p class="text-sm text-[#171717]/70 leading-relaxed">
+              Manage regional offices, multiple school campuses, or branch warehouses from one executive login—and import or export verified Excel/CSV datasets anytime without vendor lock-in.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#209830]">1 Login</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Headquarters Multi-Branch View</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">Direct</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Excel / CSV Migration Included</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-black/[0.07]">
+                <p class="text-2xl font-semibold text-[#171717]">Zero Lock-In</p>
+                <p class="text-xs text-[#171717]/60 mt-1">Export Full Records Anytime</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bare Logo Attribution Bar on Light Card -->
+          <div class="pt-6 mt-8 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <img src="assets/behards-logo.png" alt="Behards" class="h-6 w-auto">
+              <span class="text-black/30 font-semibold">&times;</span>
+              <img src="assets/gateway-logo.png" alt="Gateway Web Technologies" class="h-6 w-auto">
+            </div>
+            <a href="partnerships.html" class="text-xs font-semibold text-[#209830] hover:underline">Explore Partnerships &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4 (WARM IVORY SURFACE #FCFBF3): ALL-SECTOR VISUAL GALLERY + TIME-SAVED ESTIMATOR ================= -->
+  <section id="estimator" class="relative z-10 py-28 md:py-36 px-6 bg-[#FCFBF3] border-b border-black/[0.06] scroll-mt-16">
+    <div class="max-w-7xl mx-auto">
+      <!-- Visual 3-Sector Product Gallery -->
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#209830] mb-3">
+          Visual Tour Across Sectors
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#171717] mb-4">
+          Clean interfaces your team learns in minutes
+        </h2>
+        <p class="text-[#171717]/65 text-sm sm:text-base leading-relaxed">
+          Dedicated product experiences crafted for corporate teams, academic campuses, and busy administrative desks.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-20">
+        <a href="solutions.html#companies" class="group rounded-3xl overflow-hidden bg-white border border-black/[0.07] hover:border-[#209830]/45 transition-all shadow-sm flex flex-col">
+          <div class="overflow-hidden aspect-[16/9] bg-[#F3F7F4]">
+            <img src="assets/showcase-companies.jpg" alt="Behards Corporate Operations Dashboard" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#209830]/12 text-[#209830] text-[10px] font-semibold uppercase tracking-wider mb-2">Companies Suite</span>
+              <h3 class="text-lg font-semibold text-[#171717] mb-1.5">Operations, Shifts &amp; Invoicing</h3>
+              <p class="text-xs text-[#171717]/60 leading-relaxed">Real-time bar analytics, verified client billing &amp; staff shift schedules.</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#209830]">Explore Companies <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </a>
+
+        <a href="solutions.html#schools" class="group rounded-3xl overflow-hidden bg-white border border-black/[0.07] hover:border-[#F8C800] transition-all shadow-sm flex flex-col">
+          <div class="overflow-hidden aspect-[16/9] bg-[#FCFBF3]">
+            <img src="assets/showcase-schools.jpg" alt="Behards Campus ERP Tablet Interface" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F8C800]/30 text-[#171717] text-[10px] font-semibold uppercase tracking-wider mb-2">Schools ERP</span>
+              <h3 class="text-lg font-semibold text-[#171717] mb-1.5">Attendance, Timetables &amp; Fees</h3>
+              <p class="text-xs text-[#171717]/60 leading-relaxed">Period attendance percentages, digital fee receipts &amp; daily timetables.</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#171717] group-hover:text-[#209830]">Explore Schools <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </a>
+
+        <a href="solutions.html#offices" class="group rounded-3xl overflow-hidden bg-white border border-black/[0.07] hover:border-[#209830]/45 transition-all shadow-sm flex flex-col">
+          <div class="overflow-hidden aspect-[16/9] bg-[#08140B]">
+            <img src="assets/showcase-offices.jpg" alt="Behards Smart Office Check-In Kiosk and Room Booking" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#209830]/12 text-[#209830] text-[10px] font-semibold uppercase tracking-wider mb-2">Offices Suite</span>
+              <h3 class="text-lg font-semibold text-[#171717] mb-1.5">QR Visitors, Rooms &amp; IT Assets</h3>
+              <p class="text-xs text-[#171717]/60 leading-relaxed">Visitor reception badges, meeting room reservations &amp; device registry.</p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#209830]">Explore Offices <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- 4-Step Delivery + Interactive Calculator Split -->
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left 4-Step Rollout Timeline -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 border border-black/[0.07] shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#209830] block mb-2">Structured Rollout</span>
+            <h3 class="text-2xl sm:text-3xl font-medium text-[#171717] mb-6">Go live without disrupting daily operations</h3>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F3F7F4]">
+                <span class="w-7 h-7 rounded-full bg-[#209830] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Workflow Audit</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">We map your company branches, school grades, or office reception workflows.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#FCFBF3]">
+                <span class="w-7 h-7 rounded-full bg-[#F8C800] text-[#171717] text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Modular Configuration</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Activate only the modules, roles, invoice formats, or fee slabs you actually use.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F3F7F4]">
+                <span class="w-7 h-7 rounded-full bg-[#209830] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Clean Data Migration</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Import Excel/CSV staff lists, students, and ledgers safely with zero downtime.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#FCFBF3]">
+                <span class="w-7 h-7 rounded-full bg-[#171717] text-[#F8C800] text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                <div>
+                  <p class="text-sm font-semibold text-[#171717]">Hands-On Training &amp; Support</p>
+                  <p class="text-xs text-[#171717]/60 mt-0.5">Backed long-term by Gateway Technologies with active SLA monitoring.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-6 mt-6 border-t border-black/[0.06]">
+            <a href="how-it-works.html" class="text-xs font-semibold text-[#209830] hover:underline">View detailed implementation plan &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Organization Savings Estimator -->
+        <div id="behards-calculator" class="lg:col-span-6 bg-[#171717] text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-md">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#F8C800] text-[10px] font-semibold uppercase tracking-wider mb-4">
+              Interactive Estimator
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-medium text-white mb-2">Estimate your weekly admin time saved</h3>
+            <p class="text-xs sm:text-sm text-white/70 mb-8">
+              Select your organization type and size to preview typical operational savings with Behards.
+            </p>
+
+            <!-- Org Selector -->
+            <div class="mb-7">
+              <label class="block text-xs font-medium text-white/70 mb-3">1. Organization Type</label>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" data-calc-org="company" class="calc-org-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#209830] text-white shadow-sm cursor-pointer transition-all">Company</button>
+                <button type="button" data-calc-org="school" class="calc-org-btn px-4 py-2 rounded-xl text-xs font-medium bg-white border border-black/10 text-[#171717]/75 hover:border-black/25 cursor-pointer transition-all">School / Campus</button>
+                <button type="button" data-calc-org="office" class="calc-org-btn px-4 py-2 rounded-xl text-xs font-medium bg-white border border-black/10 text-[#171717]/75 hover:border-black/25 cursor-pointer transition-all">Corporate Office</button>
+              </div>
+            </div>
+
+            <!-- Range Slider -->
+            <div class="mb-8">
+              <div class="flex items-center justify-between text-xs mb-3">
+                <label for="calc-headcount" class="font-medium text-white/70">2. Active Staff / Students / Desk Users</label>
+                <span id="calc-headcount-value" class="px-3 py-1 rounded-full bg-[#F8C800] text-[#171717] font-bold">250</span>
+              </div>
+              <input id="calc-headcount" type="range" min="25" max="1500" step="25" value="250" class="behards-slider w-full cursor-pointer">
+              <div class="flex justify-between text-[11px] text-white/45 mt-1.5">
+                <span>25</span>
+                <span>500</span>
+                <span>1,000</span>
+                <span>1,500+</span>
+              </div>
+            </div>
+
+            <!-- Live Computed Outputs -->
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+              <div class="p-5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <p class="text-[11px] uppercase tracking-wider text-white/55 mb-1">Estimated Time Saved</p>
+                <p id="calc-hours-saved" class="text-3xl font-semibold text-[#F8C800]">70 hrs/wk</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white/[0.06] border border-white/10">
+                <p class="text-[11px] uppercase tracking-wider text-white/55 mb-1">Target Launch Window</p>
+                <p id="calc-timeline" class="text-3xl font-semibold text-[#209830]">1–2 Weeks</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+              <p class="text-[11px] uppercase tracking-wider text-white/50 mb-1">Recommended Suite Configuration</p>
+              <p id="calc-modules" class="text-xs sm:text-sm font-medium text-white/90">HR Shifts, Client CRM, GST Invoicing &amp; Branch KPIs</p>
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs text-white/55">Custom rollout scoped in your demo call</span>
+            <a href="contact.html" class="px-5 py-2.5 rounded-full bg-[#F8C800] hover:bg-[#e5b800] text-[#171717] text-xs font-bold transition-colors">
+              Book Demo With This Setup
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5 (PURE WHITE #FFFFFF): LEADERSHIP IMPACT & FILTERABLE FAQ ================= -->
+  <section id="metrics" class="relative z-10 py-28 md:py-36 px-6 max-w-7xl mx-auto bg-white">
+    <div class="grid lg:grid-cols-12 gap-8 items-stretch mb-24">
+      <div class="lg:col-span-7 bg-[#F3F7F4] border border-black/[0.06] rounded-3xl p-8 md:p-12 flex flex-col justify-between">
+        <div>
+          <i data-lucide="quote" class="w-10 h-10 text-[#209830]/35 mb-6"></i>
+          <p class="text-lg md:text-2xl leading-relaxed text-[#171717] font-normal mb-8">
+            "Companies, schools, and offices shouldn't wrestle with five disconnected tools just to mark attendance, generate bills, or track daily operations. With Gateway Technologies backing Behards, every deployment feels fast, dependable, and unmistakably clean."
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-black/[0.07]">
+          <div class="flex flex-wrap items-center gap-3">
+            <img src="assets/behards-logo.png" alt="Behards" class="h-6 w-auto">
+            <span class="text-xs text-black/30">&times;</span>
+            <img src="assets/gateway-logo.png" alt="Gateway Web Technologies" class="h-5 w-auto">
+          </div>
+          <a href="about.html" class="text-xs font-semibold text-[#209830] hover:underline">Read about us &rarr;</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-[#FCFBF3] border border-[#F8C800]/45 rounded-3xl p-8 md:p-12 flex flex-col justify-center gap-6">
+        <div>
+          <span class="text-6xl font-semibold tracking-tight text-[#209830] block mb-2">99.9%</span>
+          <h3 class="text-xl font-semibold text-[#171717] mb-1">Managed Cloud Availability</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">
+            Role-isolated permissions, daily snapshots, and scalable hosting built by Gateway Technologies.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-black/[0.08] grid grid-cols-2 gap-6">
+          <div>
+            <span class="text-2xl font-semibold text-[#171717] block">3 Sectors</span>
+            <span class="text-xs text-[#171717]/60">Companies, Schools &amp; Offices</span>
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#F8C800] text-[#171717] text-xs font-bold mb-1">2–3 Weeks</span>
+            <span class="block text-xs text-[#171717]/60">Typical Onboarding</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filterable FAQ Accordion -->
+    <div id="faq" class="grid md:grid-cols-[1fr_1.8fr] gap-12 md:gap-16 items-start pt-16 border-t border-black/[0.06] scroll-mt-20">
+      <div class="md:sticky top-28 text-center md:text-left">
+        <h2 class="text-4xl sm:text-[46px] font-medium tracking-[-0.02em] leading-[1.1] mb-6 text-[#171717]">
           Frequently Asked Questions
         </h2>
-        <a href="contact.html" class="group inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#171717] hover:bg-black text-white text-[13px] font-normal hover:scale-[1.02] active:scale-[0.98] transition-all gap-1.5 shadow-sm">
-          Book a call
+        <p class="text-sm text-[#171717]/60 mb-6">
+          Filter questions by topic or talk directly with our onboarding team.
+        </p>
+        <!-- Category Filters -->
+        <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-8">
+          <button type="button" data-faq-filter="all" class="faq-filter px-4 py-1.5 rounded-full text-xs font-semibold bg-[#171717] text-white transition-all cursor-pointer">All</button>
+          <button type="button" data-faq-filter="companies" class="faq-filter px-4 py-1.5 rounded-full text-xs font-medium bg-[#F3F7F4] text-[#171717]/70 hover:text-[#171717] transition-all cursor-pointer">Companies</button>
+          <button type="button" data-faq-filter="schools" class="faq-filter px-4 py-1.5 rounded-full text-xs font-medium bg-[#F3F7F4] text-[#171717]/70 hover:text-[#171717] transition-all cursor-pointer">Schools</button>
+          <button type="button" data-faq-filter="security" class="faq-filter px-4 py-1.5 rounded-full text-xs font-medium bg-[#F3F7F4] text-[#171717]/70 hover:text-[#171717] transition-all cursor-pointer">Offices &amp; Cloud</button>
+        </div>
+        <a href="faq.html" class="group inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#209830] hover:bg-[#197e26] text-white text-[13px] font-medium hover:scale-[1.02] active:scale-[0.98] transition-all gap-1.5 shadow-sm">
+          View All FAQs &amp; Doubts
           <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <!-- Right Column: Accordion List -->
+
       <div class="space-y-4">
-        <!-- FAQ item 1 -->
-        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
-          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
-            <span class="text-[15px] font-normal text-black tracking-tight pr-4">What tech stack does Arkiolabs use?</span>
+        <div class="faq-item bg-[#F8F9F8] rounded-2xl p-6 transition-all duration-300" data-faq-cat="companies">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-medium text-black tracking-tight pr-4">What modules are included for Companies and B2B teams?</span>
             <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
           </button>
           <div class="faq-content">
-            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
-              We build natively in Swift and Kotlin for maximum performance. For cross-platform projects, we use Flutter as our primary framework. React Native is available upon request. All backends are built on Supabase or Firebase.
+            <p class="text-[13px] text-[#171717]/65 leading-relaxed pt-4 font-normal">
+              Companies get workforce shift attendance, leave approvals, client CRM pipelines, GST-ready automated invoicing, supplier inventory tracking, and consolidated multi-branch KPI dashboards.
             </p>
           </div>
         </div>
-        <!-- FAQ item 2 -->
-        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
-          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
-            <span class="text-[15px] font-normal text-black tracking-tight pr-4">How do your milestone escrow payments work?</span>
+
+        <div class="faq-item bg-[#F8F9F8] rounded-2xl p-6 transition-all duration-300" data-faq-cat="schools">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-medium text-black tracking-tight pr-4">How does Behards streamline school fee collection and attendance?</span>
             <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
           </button>
           <div class="faq-content">
-            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
-              We split every project into milestones. Your payment for each milestone is held in escrow and released only after you review and approve the deliverable. If we miss a milestone, you get your money back. Simple.
+            <p class="text-[13px] text-[#171717]/65 leading-relaxed pt-4 font-normal">
+              Teachers mark classroom attendance in seconds on mobile or web, triggering instant attendance percentages, while finance configures term slabs, sends automated fee reminders, and issues digital fee receipts.
             </p>
           </div>
         </div>
-        <!-- FAQ item 3 -->
-        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
-          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
-            <span class="text-[15px] font-normal text-black tracking-tight pr-4">How long does it take to build a mobile app?</span>
+
+        <div class="faq-item bg-[#F8F9F8] rounded-2xl p-6 transition-all duration-300" data-faq-cat="security">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-medium text-black tracking-tight pr-4">What does Gateway Technologies handle under the hood?</span>
             <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
           </button>
           <div class="faq-content">
-            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
-              Simple apps: 4–6 weeks. Mid-complexity with backend: 8–14 weeks. Enterprise apps: 16+ weeks. We provide a detailed sprint plan after scoping, so you always know what you're getting and when.
+            <p class="text-[13px] text-[#171717]/65 leading-relaxed pt-4 font-normal">
+              Gateway Technologies manages encrypted cloud databases, daily automated backups, role-based access enforcement, uptime monitoring, and multi-branch API scaling so your organization stays fast year-round.
             </p>
           </div>
         </div>
-        <!-- FAQ item 4 -->
-        <div class="faq-item bg-[#f8f8f8] rounded-2xl p-6 transition-all duration-300">
-          <button class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
-            <span class="text-[15px] font-normal text-black tracking-tight pr-4">Do I own the source code?</span>
+
+        <div class="faq-item bg-[#F8F9F8] rounded-2xl p-6 transition-all duration-300" data-faq-cat="companies">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-medium text-black tracking-tight pr-4">Can we import our existing Excel spreadsheets and records?</span>
             <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
           </button>
           <div class="faq-content">
-            <p class="text-[13px] text-[#171717]/60 leading-relaxed pt-4 font-normal">
-              100% yes. You receive full source code, assets, and repository access at every milestone. There are no licensing fees, no lock-in, and no proprietary dependencies. Your app belongs to you entirely.
+            <p class="text-[13px] text-[#171717]/65 leading-relaxed pt-4 font-normal">
+              Yes. Our onboarding team cleans and imports your existing employee lists, student directories, client ledgers, and hardware registries directly from Excel/CSV with zero manual re-typing.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-[#F8F9F8] rounded-2xl p-6 transition-all duration-300" data-faq-cat="security">
+          <button type="button" class="faq-toggle w-full flex items-center justify-between text-left font-normal text-[#171717] focus:outline-none">
+            <span class="text-[15px] font-medium text-black tracking-tight pr-4">Do offices get QR visitor badges and IT asset tracking together?</span>
+            <i data-lucide="plus" class="w-5 h-5 text-black/60 transition-transform duration-200 flex-shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <p class="text-[13px] text-[#171717]/65 leading-relaxed pt-4 font-normal">
+              Yes. Our Office Suite bundles QR front-desk visitor passes, meeting room reservation slots, assigned laptop/badge tracking, and internal IT support tickets in one cohesive workspace.
             </p>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- ================= UNIFIED FOOTER & CTA (TWOSPOON STYLE) ================= -->
-  <section id="download" class="relative overflow-hidden bg-[#f8f8f8] py-32 px-6 flex flex-col justify-between min-h-[85vh] border-t border-black/5">
+
+  <!-- ================= SECTION 6 (SECOND 2-COLOR WEBGL ANIMATION): UNIFIED MASTER FOOTER ================= -->
+  <footer id="download" class="relative overflow-hidden bg-[#060b08] py-24 md:py-28 px-6 flex flex-col justify-between border-t border-black/10">
+    <div class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+      <canvas class="behards-webgl-canvas w-full h-full block" data-bg-mode="horizon"></canvas>
+    </div>
+    <div class="absolute inset-0 w-full h-full bg-gradient-to-b from-[#060b08]/70 via-transparent to-[#060b08]/90 pointer-events-none z-0" aria-hidden="true"></div>
+
     <!-- Centered CTA Content -->
     <div class="relative z-20 max-w-4xl mx-auto text-center my-auto flex flex-col items-center">
-      <!-- Glowing eyebrow pill -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 border border-black/10 mb-8">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#256de8]"></span>
-        <span class="text-[11px] font-medium tracking-[0.08em] text-[#171717]/60 uppercase">Elite mobile-only app studio</span>
+      <div class="inline-flex items-center gap-2.5 mb-7">
+        <span class="text-[11px] font-medium tracking-[0.08em] text-white/80 uppercase">Powered by</span>
+        <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-6 w-auto">
       </div>
-      <!-- Main Heading -->
-      <h2 class="text-4xl sm:text-6xl font-medium tracking-[-0.02em] leading-[1.05] text-[#171717] max-w-3xl mb-8">
-        Turn Your App Idea Into a Live Product.
+
+      <h2 class="text-4xl sm:text-5xl md:text-[56px] font-medium tracking-[-0.02em] leading-[1.06] text-white max-w-3xl mb-6">
+        Simplify Operations Across Every <span class="text-[#F8C800]">Branch, School &amp; Office.</span>
       </h2>
-      <!-- Subtext -->
-      <p class="text-sm sm:text-base md:text-[17px] text-[#171717]/60 max-w-2xl leading-[1.4] mb-12">
-        Stop waiting on bloated agencies. We build exclusively mobile — iOS, Android, Flutter — with transparent milestones, escrow-backed delivery, and 100% code ownership for you.
+
+      <p class="text-sm sm:text-base md:text-[17px] text-white/80 max-w-2xl leading-[1.5] mb-10">
+        Replace paperwork and disconnected tools with clean B2B software built around how your teams actually work.
       </p>
-      <!-- CTA Button -->
-      <a href="contact.html" id="nav-cta" class="group inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-[13px] font-medium hover:bg-black hover:scale-[1.02] active:scale-[0.98] transition-all shadow-sm">Start a Project
-        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <!-- Expanded Footer Links Grid -->
-            <div class="relative z-20 w-full max-w-7xl mx-auto mt-24 pt-16 border-t border-black/8 grid grid-cols-2 md:grid-cols-7 gap-8 text-left">
-      <!-- Brand column -->
-      <div class="col-span-2 space-y-4">
-        <a href="index.html" class="text-3xl font-semibold tracking-tight text-[#171717] flex items-center gap-0.5" style="font-family:'My Soul',cursive;">Arkiolabs<span class="text-[#256de8] font-bold text-4xl">.</span></a>
-        <p class="text-xs text-[#171717]/55 leading-relaxed max-w-sm">We build exclusively mobile — iOS, Android, Flutter. No websites. No desktop. Just world-class native and cross-platform mobile apps delivered with precision.</p>
-      </div>
-      <!-- Column 1: Platform Features -->
-      <div class="flex flex-col gap-3 text-xs">
-        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Platform</span>
-        <a href="features.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Platform Overview</a>
-        <a href="discovery-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">iOS Development</a>
-        <a href="campaign-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Android Development</a>
-        <a href="collaboration-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Cross-Platform Apps</a>
-        <a href="analytics-feature.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Backend &amp; Cloud</a>
-        <a href="contact.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Start a Project</a>
-      </div>
-      <!-- Column 2: Guides & Resources -->
-      <div class="flex flex-col gap-3 text-xs">
-        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Guides</span>
-        <a href="how-it-works.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">How it Works</a>
-        <a href="brand-guide.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Brand Guide</a>
-        <a href="influencer-guide.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Influencer Guide</a>
-        <a href="escrow-guide.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Escrow Guide</a>
-        <a href="leaderboard.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Leaderboard</a>
-      </div>
-      <!-- Column 3: Support & Safety -->
-      <div class="flex flex-col gap-3 text-xs">
-        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Support</span>
-        <a href="help-center.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Help Center</a>
-        <a href="troubleshooting.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Troubleshooting</a>
-        <a href="getting-started.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Getting Started</a>
-        <a href="contact.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Contact Support</a>
-        <a href="community-guidelines.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Community Guidelines</a>
-      </div>
-      <!-- Column 4: Insights & Blog -->
-      <div class="flex flex-col gap-3 text-xs">
-        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Insights</span>
-        <a href="blog/index.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Blog Home</a>
-        <a href="blog/platform-vs-agency.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Platform vs. Agency</a>
-        <a href="blog/escrow-rise.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Rise of Escrow</a>
-        <a href="blog/escrow-benefits.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Escrow Benefits</a>
-        <a href="blog/engagement-optimize.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Optimize Engagement</a>
-      </div>
-      <!-- Column 5: Legal & Programs -->
-      <div class="flex flex-col gap-3 text-xs">
-        <span class="text-black/35 uppercase tracking-wider font-semibold text-[10px] mb-1">Legal &amp; Beta</span>
-        <a href="about.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">About Us</a>
-        <a href="beta.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Beta Program</a>
-        <a href="research.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Research Center</a>
-        <a href="privacy-policy.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Privacy Policy</a>
-        <a href="terms.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Terms of Service</a>
-        <a href="delete-account.html" class="text-[#171717]/70 hover:text-[#171717] transition-colors">Delete Account</a>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <a href="contact.html" class="group inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white text-sm font-medium text-[#171717] hover:bg-[#F8C800] hover:scale-[1.02] active:scale-[0.98] transition-all gap-2 shadow-sm">
+          Request a Demo
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="how-it-works.html" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-white/25 text-sm font-medium text-white hover:bg-white/10 transition-all backdrop-blur-sm">
+          See How It Works
+        </a>
       </div>
     </div>
-    <!-- Bottom Copyright Row -->
-    <div class="relative z-20 w-full max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <p class="text-xs text-white/40">&copy; 2026 Arkiolabs. All rights reserved.</p>
+
+    <!-- Unified Expanded Footer Links Grid (Zero Email/Phone Links) -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-16 md:mt-20 pt-12 md:pt-14 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-8 lg:gap-10 text-left">
+      <div class="col-span-1 sm:col-span-2 space-y-4">
+        <a href="index.html" class="inline-flex items-center">
+          <img src="assets/behards-logo.png" alt="Behards" class="h-8 w-auto logo-on-dark">
+        </a>
+        <div class="flex items-center gap-2 pt-0.5">
+          <span class="text-[11px] font-medium text-white/65">Powered by</span>
+          <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-5 sm:h-6 w-auto">
+        </div>
+        <p class="text-xs text-white/65 leading-relaxed max-w-sm">
+          Modular B2B software solutions helping companies, schools, and offices manage attendance, billing, ERP workflows, and reporting reliably.
+        </p>
+        <div class="pt-1 flex items-center gap-2 text-[11px] font-medium text-white/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#209830]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F8C800]"></span>
+          <span class="ml-0.5">Companies &bull; Schools &bull; Offices</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Solutions</span>
+        <a href="solutions.html" class="text-white/85 hover:text-[#F8C800] transition-colors">All B2B Solutions</a>
+        <a href="solutions.html#companies" class="text-white/85 hover:text-[#F8C800] transition-colors">For Companies ERP</a>
+        <a href="solutions.html#schools" class="text-white/85 hover:text-[#F8C800] transition-colors">For Schools &amp; Campuses</a>
+        <a href="solutions.html#offices" class="text-white/85 hover:text-[#F8C800] transition-colors">For Offices &amp; Desks</a>
+        <a href="solutions.html#infrastructure" class="text-white/85 hover:text-[#F8C800] transition-colors">Gateway Cloud Security</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Platform</span>
+        <a href="how-it-works.html" class="text-white/85 hover:text-[#F8C800] transition-colors">How It Works</a>
+        <a href="index.html#sectors" class="text-white/85 hover:text-[#F8C800] transition-colors">Workspace Switcher</a>
+        <a href="index.html#features" class="text-white/85 hover:text-[#F8C800] transition-colors">Before &amp; After</a>
+        <a href="index.html#gateway-cloud" class="text-white/85 hover:text-[#F8C800] transition-colors">Cloud Architecture</a>
+        <a href="index.html#estimator" class="text-white/85 hover:text-[#F8C800] transition-colors">Savings Estimator</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Resources</span>
+        <a href="partnerships.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Partnerships</a>
+        <a href="blog.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Insights &amp; Guides</a>
+        <a href="faq.html" class="text-white/85 hover:text-[#F8C800] transition-colors">FAQ &amp; Doubts</a>
+        <a href="contact.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Book a Demo</a>
+        <a href="contact.html?topic=partnership" class="text-white/85 hover:text-[#F8C800] transition-colors">Partner Inquiry</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Company &amp; Legal</span>
+        <a href="about.html" class="text-white/85 hover:text-[#F8C800] transition-colors">About Behards</a>
+        <a href="about.html#gateway" class="text-white/85 hover:text-[#F8C800] transition-colors">Gateway Web Tech</a>
+        <a href="contact.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Contact Us</a>
+        <a href="privacy-policy.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Terms of Service</a>
+      </div>
     </div>
-  </section>
-  <!-- ================= SCRIPTS ================= -->
-  <!-- Unicorn Studio WebGL script -->
-  <script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.2.1/dist/unicornStudio.umd.js"></script>
-  <script>
-    // Initialize Unicorn Studio WebGL scene
-    if (typeof UnicornStudio !== 'undefined') {
-      UnicornStudio.init();
-    }
-    // Initialize Lucide Icons
-    lucide.createIcons();
-    // Universal Navbar & Scroll handling
-    (function() {
-      const navbar = document.getElementById('navbar');
-      const navLogo = document.getElementById('nav-logo');
-      const navCta = document.getElementById('nav-cta');
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
-      const navLinks = Array.from(navbar.querySelectorAll('a')).filter(a => {
-        return a !== navLogo && a !== navCta && !a.closest('#mobile-menu');
-      });
-      let mobileMenuOpen = false;
-      function updateNavbar() {
-        // Navbar always white — just handle mobile menu open state
-        if (mobileMenuOpen) {
-          navbar.classList.add('shadow-[0_4px_12px_rgba(0,0,0,0.08)]');
-        } else {
-          navbar.classList.remove('shadow-[0_4px_12px_rgba(0,0,0,0.08)]');
-        }
-      }
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          mobileMenuOpen = !mobileMenuOpen;
-          mobileMenu.classList.toggle('hidden', !mobileMenuOpen);
-          if (mobileMenuIcon) {
-            if (mobileMenuOpen) {
-              mobileMenuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-            } else {
-              mobileMenuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-            }
-          }
-          updateNavbar();
-        });
-      }
-      if (mobileMenu) {
-        mobileMenu.querySelectorAll('a').forEach(a => {
-          a.addEventListener('click', () => {
-            mobileMenuOpen = false;
-            mobileMenu.classList.add('hidden');
-            if (mobileMenuIcon) {
-              mobileMenuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-            }
-            updateNavbar();
-          });
-        });
-      }
-      updateNavbar();
-    })();
-// Accordion Logic
-    document.querySelectorAll('.faq-toggle').forEach(button => {
-      button.addEventListener('click', () => {
-        const faqItem = button.closest('.faq-item');
-        const icon = button.querySelector('i');
-        const isActive = faqItem.classList.contains('faq-active');
-        // Close all items
-        document.querySelectorAll('.faq-item').forEach(item => {
-          item.classList.remove('faq-active');
-          const toggle = item.querySelector('.faq-toggle i');
-          if (toggle) toggle.style.transform = 'rotate(0deg)';
-        });
-        // Toggle selected item
-        if (!isActive) {
-          faqItem.classList.add('faq-active');
-          icon.style.transform = 'rotate(45deg)';
-        } else {
-          icon.style.transform = 'rotate(0deg)';
-        }
-      });
-    });
-    console.log("Arkiolabs landing page loaded with dynamic scroll navbar and live WebGL background.");
-  </script>
+
+    <!-- Bottom Copyright & Legal Bar -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-12 md:mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+      <p class="text-xs text-white/50">&copy; 2026 Behards. Powered by Gateway Web Technologies. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-white/60">
+        <a href="contact.html" class="hover:text-[#F8C800] transition-colors">Contact Desk</a>
+        <span>&bull;</span>
+        <a href="privacy-policy.html" class="hover:text-[#F8C800] transition-colors">Privacy Policy</a>
+        <span>&bull;</span>
+        <a href="terms.html" class="hover:text-[#F8C800] transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/grid-animation.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

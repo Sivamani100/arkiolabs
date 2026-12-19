@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#209830">
+  <title>Solutions — Behards B2B Software Suite | Powered by Gateway Web Technologies</title>
+  <meta name="description" content="Explore dedicated Behards B2B software modules for Companies, Schools, and Offices—unified operations, ERP, and facility management powered by Gateway Web Technologies.">
+  <link rel="icon" type="image/png" href="assets/behards-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Neue Montreal"', 'Inter', 'sans-serif'],
+            display: ['"Neue Montreal"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @font-face {
+      font-family: 'Neue Montreal';
+      src: url('https://framerusercontent.com/assets/EN0wrjjcgDdG3SMgxfEI19PNHRs.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Neue Montreal';
+      src: url('https://framerusercontent.com/assets/vEydk8LUwvYV3ZJtsQhKLqsza0.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #171717;
+      font-family: 'Neue Montreal', 'Inter', sans-serif;
+    }
+    .logo-on-dark {
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
+    }
+  </style>
+</head>
+<body class="bg-white text-[#171717]">
+
+  <!-- Centered Frosted Navbar -->
+  <nav id="navbar" data-navbar-mode="hero" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent border-b border-transparent">
+    <div class="relative max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" id="nav-logo" class="inline-flex items-center focus:outline-none z-10">
+        <img src="assets/behards-logo.png" alt="Behards" class="h-9 w-auto logo-on-dark">
+      </a>
+
+      <div id="nav-links" class="hidden lg:flex items-center gap-6 md:absolute md:left-1/2 md:-translate-x-1/2 whitespace-nowrap text-[13.5px] font-medium">
+        
+<a href="solutions.html" data-nav-active="true" class="text-[#F8C800] font-semibold transition-colors duration-300">Solutions</a>        <a href="how-it-works.html" class="text-white/85 hover:text-white transition-colors duration-300">How It Works</a>        <a href="partnerships.html" class="text-white/85 hover:text-white transition-colors duration-300">Partnerships</a>        <a href="blog.html" class="text-white/85 hover:text-white transition-colors duration-300">Blog</a>        <a href="faq.html" class="text-white/85 hover:text-white transition-colors duration-300">FAQ</a>        <a href="about.html" class="text-white/85 hover:text-white transition-colors duration-300">About</a>        <a href="contact.html" class="text-white/85 hover:text-white transition-colors duration-300">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3 z-10">
+        <a href="contact.html" id="nav-cta" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-[#171717] hover:bg-[#F8C800] text-[13px] font-medium transition-all shadow-sm">
+          Book a Demo
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-lg flex flex-col px-6 py-6 gap-3.5 z-40">
+      
+<a href="solutions.html" class="text-[15px] font-semibold text-[#209830] py-1.5 border-b border-black/[0.04]">Solutions</a>      <a href="how-it-works.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">How It Works</a>      <a href="partnerships.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Partnerships</a>      <a href="blog.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Blog</a>      <a href="faq.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">FAQ &amp; Doubts</a>      <a href="about.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">About</a>      <a href="contact.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Contact</a>
+      <a href="contact.html" class="inline-flex justify-center items-center px-5 py-3 rounded-full bg-[#209830] text-white text-sm font-medium mt-2">Book a Demo</a>
+    </div>
+  </nav>
+
+  <!-- WebGL 2-Color Hero Banner -->
+  <section class="relative overflow-hidden bg-[#060b08] pt-36 pb-28 md:pt-44 md:pb-32 px-6 text-center">
+    <div class="absolute inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true">
+      <canvas class="behards-webgl-canvas w-full h-full block" data-bg-mode="aurora"></canvas>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_62%_50%_at_50%_45%,rgba(6,11,8,0.52)_0%,transparent_100%)]"></div>
+      <div class="absolute bottom-0 left-0 w-full h-24 md:h-28 bg-gradient-to-t from-white via-white/40 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <div class="inline-flex items-center gap-2.5 mb-7">
+        <span class="text-[11px] font-medium tracking-[0.06em] text-white/85 uppercase">Modular B2B Suite &bull; Powered by</span>
+        <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-5 sm:h-6 w-auto">
+      </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-medium tracking-[-0.025em] leading-[1.08] text-white mb-6">
+        Purpose-Built B2B Software for <span class="text-[#F8C800]">Every Organization</span>
+      </h1>
+      <p class="text-base md:text-lg text-white/80 max-w-3xl mx-auto leading-relaxed mb-10">
+        Dedicated workspaces for Companies, Schools, and Offices powered by one resilient cloud core.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#companies" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#209830] hover:bg-[#197e26] text-white text-sm font-semibold transition-all">For Companies</a>
+        <a href="#schools" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F8C800] hover:bg-[#e5b800] text-[#171717] text-sm font-bold transition-all">For Schools</a>
+        <a href="#offices" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 text-sm font-medium transition-all">For Offices</a>
+        <a href="#infrastructure" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 border border-white/15 text-sm font-medium transition-all">Cloud Infrastructure</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Companies (Pure White #FFFFFF + Visual Preview) -->
+  <section id="companies" class="py-24 md:py-32 px-6 bg-white scroll-mt-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#209830]/12 text-[#209830] text-xs font-bold uppercase tracking-wider">Sector 01 &bull; Companies &amp; Enterprises</span>
+          <h2 class="text-3xl md:text-4xl font-medium text-[#171717]">Corporate Operations, Workforce &amp; Billing</h2>
+          <p class="text-[#171717]/65 text-base leading-relaxed">
+            Replace disconnected spreadsheets and chat threads with structured CRM pipelines, shift attendance, project delivery, and automated GST B2B invoicing.
+          </p>
+          <div class="pt-2">
+            <a href="contact.html?sector=companies" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#209830] hover:bg-[#197e26] text-white text-sm font-semibold transition-all">
+              Deploy Corporate Suite <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden border border-black/[0.08] shadow-sm bg-[#F3F7F4]">
+          <img src="assets/showcase-companies.jpg" alt="Behards Corporate B2B Operations UI" class="w-full h-auto block object-cover aspect-[16/9]">
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-7 rounded-2xl bg-[#F3F7F4] border border-black/[0.05]">
+          <div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-semibold text-[#171717] mb-2">HR, Shift &amp; Payroll Sync</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">Automated shift rosters, biometric/mobile check-in logs, leave approvals, and monthly payroll-ready exports across branches.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/45">
+          <div class="w-10 h-10 rounded-xl bg-[#F8C800] text-[#171717] flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-semibold text-[#171717] mb-2">B2B CRM &amp; Sales Pipeline</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">Track enterprise leads, proposals, contract renewals, and account owners with real-time stage alerts.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-[#F3F7F4] border border-black/[0.05]">
+          <div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="receipt" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-semibold text-[#171717] mb-2">Invoicing &amp; Tax Billing</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">Generate branded quotations, recurring GST invoices, and overdue payment tracking synced with client ledgers.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/45">
+          <div class="w-10 h-10 rounded-xl bg-[#F8C800] text-[#171717] flex items-center justify-center mb-4"><i data-lucide="boxes" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-semibold text-[#171717] mb-2">Inventory &amp; Procurement</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">Monitor warehouse stock levels, supplier purchase orders, GRN approvals, and low-stock reorder thresholds.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-[#F3F7F4] border border-black/[0.05]">
+          <div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="check-square" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-semibold text-[#171717] mb-2">Project &amp; SLA Milestones</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">Assign deliverables by department, track hours, spot blocked approvals early, and share clear status boards.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-[#FCFBF3] border border-[#F8C800]/45">
+          <div class="w-10 h-10 rounded-xl bg-[#F8C800] text-[#171717] flex items-center justify-center mb-4"><i data-lucide="bar-chart-3" class="w-5 h-5"></i></div>
+          <h3 class="text-lg font-semibold text-[#171717] mb-2">Executive KPI Command</h3>
+          <p class="text-sm text-[#171717]/65 leading-relaxed">Consolidate revenue, collections, headcount utilization, and branch throughput into scheduled leadership reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Schools (Warm Ivory Surface #FCFBF3) -->
+  <section id="schools" class="py-24 md:py-32 px-6 bg-[#FCFBF3] border-y border-black/[0.06] scroll-mt-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden border border-black/[0.08] shadow-sm bg-white order-2 lg:order-1">
+          <img src="assets/showcase-schools.jpg" alt="Behards Campus ERP Tablet Portal" class="w-full h-auto block object-cover aspect-[16/9]">
+        </div>
+        <div class="lg:col-span-6 space-y-4 order-1 lg:order-2">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F8C800] text-[#171717] text-xs font-bold uppercase tracking-wider">Sector 02 &bull; Schools &amp; Academic Campuses</span>
+          <h2 class="text-3xl md:text-4xl font-medium text-[#171717]">Complete Campus ERP &amp; Academic Administration</h2>
+          <p class="text-[#171717]/65 text-base leading-relaxed">
+            Give principals, teachers, accountants, and parents one fast portal covering admissions, daily roll call, digital fee receipts, and exam report cards.
+          </p>
+          <div class="pt-2">
+            <a href="contact.html?sector=schools" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F8C800] hover:bg-[#e5b800] text-[#171717] text-sm font-bold transition-all shadow-sm">
+              Deploy Campus ERP <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center mb-4"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Digital Admissions</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Paperless applicant intake, document verification queues, grade allocations, and student ID issuance.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="calendar" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Timetables &amp; Roll Call</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Period-wise attendance in seconds, substitute teacher plans, and instant parent absence alerts.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center mb-4"><i data-lucide="wallet" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Fee Billing &amp; Receipts</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Term installments, scholarship concessions, automatic reminders, and sequential PDF receipts.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="file-text" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Exams &amp; Report Cards</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Seating plans, faculty marks entry, automated GPA calculation, and printable term transcripts.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center mb-4"><i data-lucide="message-square" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Parent Circulars</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Moderated announcements, PTM scheduling, and homework notes with full privacy protection.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="bus" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Library &amp; Transport</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Barcode book lending logs alongside school bus route manifests and stop-wise student lists.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Offices (Soft Mint-Sage Surface #F3F7F4) -->
+  <section id="offices" class="py-24 md:py-32 px-6 bg-[#F3F7F4] scroll-mt-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#209830]/12 text-[#209830] text-xs font-bold uppercase tracking-wider">Sector 03 &bull; Offices &amp; Workplaces</span>
+          <h2 class="text-3xl md:text-4xl font-medium text-[#171717]">Visitor Management, Desk &amp; Facility Control</h2>
+          <p class="text-[#171717]/65 text-base leading-relaxed">
+            Streamline QR visitor check-ins, boardroom reservations, IT asset tracking, and internal support tickets across single or multi-floor workplaces.
+          </p>
+          <div class="pt-2">
+            <a href="contact.html?sector=offices" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#209830] hover:bg-[#197e26] text-white text-sm font-semibold transition-all">
+              Deploy Office Desk <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rounded-3xl overflow-hidden border border-black/[0.08] shadow-sm bg-[#08140B]">
+          <img src="assets/showcase-offices.jpg" alt="Behards Office Visitor Check-In and Facility Workspace" class="w-full h-auto block object-cover aspect-[16/9]">
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="badge-check" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">QR Visitor &amp; Pass Desk</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Pre-registered QR invites, badge passes, NDA confirmation, and instant host pings.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center mb-4"><i data-lucide="door-open" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Room &amp; Desk Booking</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Reserve conference rooms and hot-desks with live occupancy and zero double-bookings.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="laptop" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">IT Hardware Registry</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Track laptops, badges, and licenses issued per employee with warranty alerts.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center mb-4"><i data-lucide="wrench" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Internal Helpdesk</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Structured ticketing for IT, housekeeping, and facility SLA tracking.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#209830]/12 text-[#209830] flex items-center justify-center mb-4"><i data-lucide="package" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Courier Dispatch Log</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Log inbound parcels at reception with handoff signatures and recipient alerts.</p></div>
+        <div class="p-7 rounded-2xl bg-white border border-black/[0.06]"><div class="w-10 h-10 rounded-xl bg-[#F8C800]/30 text-[#171717] flex items-center justify-center mb-4"><i data-lucide="file-check" class="w-5 h-5"></i></div><h3 class="text-lg font-semibold mb-2">Petty Cash &amp; Vendors</h3><p class="text-sm text-[#171717]/65 leading-relaxed">Manage housekeeping vendors, renewals, indents, and receipt-backed petty cash.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Dark Gateway Cloud Band -->
+  <section id="infrastructure" class="py-24 md:py-28 px-6 bg-[#08140B] text-white scroll-mt-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-12 pb-8 border-b border-white/10">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F8C800] mb-3">
+            Shared Cloud Core &bull; Gateway Web Technologies
+          </div>
+          <h2 class="text-3xl md:text-4xl font-medium text-white">Enterprise Reliability Under Every Module</h2>
+        </div>
+        <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-6 w-auto self-start lg:self-auto">
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#209830] mb-4"></div>
+          <h3 class="text-base font-semibold text-white mb-2">Role-Based Access (RBAC)</h3>
+          <p class="text-sm text-white/70 leading-relaxed">Granular scoping for directors, principals, teachers, finance, and front desk.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#F8C800] mb-4"></div>
+          <h3 class="text-base font-semibold text-white mb-2">Multi-Branch Cloud Sync</h3>
+          <p class="text-sm text-white/70 leading-relaxed">Monitor regional branches, multiple school campuses, and offices in one view.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.05] border border-white/10">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#209830] mb-4"></div>
+          <h3 class="text-base font-semibold text-white mb-2">Encrypted Daily Backups</h3>
+          <p class="text-sm text-white/70 leading-relaxed">TLS transit encryption and daily cloud snapshots backed by Gateway Web Technologies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Footer CTA -->
+  <footer id="download" class="relative overflow-hidden bg-[#060b08] py-24 md:py-28 px-6 flex flex-col justify-between border-t border-black/10">
+    <div class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+      <canvas class="behards-webgl-canvas w-full h-full block" data-bg-mode="horizon"></canvas>
+    </div>
+    <div class="absolute inset-0 w-full h-full bg-gradient-to-b from-[#060b08]/70 via-transparent to-[#060b08]/90 pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Centered CTA Content -->
+    <div class="relative z-20 max-w-4xl mx-auto text-center my-auto flex flex-col items-center">
+      <div class="inline-flex items-center gap-2.5 mb-7">
+        <span class="text-[11px] font-medium tracking-[0.08em] text-white/80 uppercase">Powered by</span>
+        <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-6 w-auto">
+      </div>
+
+      <h2 class="text-4xl sm:text-5xl md:text-[56px] font-medium tracking-[-0.02em] leading-[1.06] text-white max-w-3xl mb-6">
+        Simplify Operations Across Every <span class="text-[#F8C800]">Branch, School &amp; Office.</span>
+      </h2>
+
+      <p class="text-sm sm:text-base md:text-[17px] text-white/80 max-w-2xl leading-[1.5] mb-10">
+        Replace paperwork and disconnected tools with clean B2B software built around how your teams actually work.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <a href="contact.html" class="group inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white text-sm font-medium text-[#171717] hover:bg-[#F8C800] hover:scale-[1.02] active:scale-[0.98] transition-all gap-2 shadow-sm">
+          Request a Demo
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="how-it-works.html" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full border border-white/25 text-sm font-medium text-white hover:bg-white/10 transition-all backdrop-blur-sm">
+          See How It Works
+        </a>
+      </div>
+    </div>
+
+    <!-- Unified Expanded Footer Links Grid + Direct Contacts (Identical Across All Pages) -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-20 pt-14 border-t border-white/15 grid grid-cols-2 md:grid-cols-6 gap-8 lg:gap-10 text-left">
+      <div class="col-span-2 space-y-4">
+        <a href="index.html" class="inline-flex items-center">
+          <img src="assets/behards-logo.png" alt="Behards" class="h-8 w-auto logo-on-dark">
+        </a>
+        <div class="flex items-center gap-2 pt-0.5">
+          <span class="text-[11px] font-medium text-white/65">Powered by</span>
+          <img src="assets/gateway-logo-light.png" alt="Gateway Web Technologies" class="h-5 sm:h-6 w-auto">
+        </div>
+        <p class="text-xs text-white/65 leading-relaxed max-w-sm">
+          Modular B2B software solutions helping companies, schools, and offices manage attendance, billing, ERP workflows, and reporting reliably.
+        </p>
+
+        <!-- Direct Contact Block -->
+        <div class="pt-2 space-y-2 text-xs text-white/80">
+          <a href="tel:+919849497911" class="flex items-center gap-2 hover:text-[#F8C800] transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#209830] shrink-0"></span>
+            <span class="font-medium">+91 9849497911</span>
+          </a>
+          <a href="mailto:mallipurapusiva@gmail.com" class="flex items-center gap-2 hover:text-[#F8C800] transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F8C800] shrink-0"></span>
+            <span>mallipurapusiva@gmail.com</span>
+          </a>
+          <a href="mailto:gateway52@gmail.com" class="flex items-center gap-2 hover:text-[#F8C800] transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#209830] shrink-0"></span>
+            <span>gateway52@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Solutions</span>
+        <a href="solutions.html" class="text-white/85 hover:text-[#F8C800] transition-colors">All B2B Solutions</a>
+        <a href="solutions.html#companies" class="text-white/85 hover:text-[#F8C800] transition-colors">For Companies ERP</a>
+        <a href="solutions.html#schools" class="text-white/85 hover:text-[#F8C800] transition-colors">For Schools &amp; Campuses</a>
+        <a href="solutions.html#offices" class="text-white/85 hover:text-[#F8C800] transition-colors">For Offices &amp; Desks</a>
+        <a href="solutions.html#infrastructure" class="text-white/85 hover:text-[#F8C800] transition-colors">Gateway Cloud Security</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Platform</span>
+        <a href="how-it-works.html" class="text-white/85 hover:text-[#F8C800] transition-colors">How It Works</a>
+        <a href="index.html#sectors" class="text-white/85 hover:text-[#F8C800] transition-colors">Workspace Switcher</a>
+        <a href="index.html#features" class="text-white/85 hover:text-[#F8C800] transition-colors">Before &amp; After</a>
+        <a href="index.html#gateway-cloud" class="text-white/85 hover:text-[#F8C800] transition-colors">Cloud Architecture</a>
+        <a href="index.html#estimator" class="text-white/85 hover:text-[#F8C800] transition-colors">Savings Estimator</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Resources</span>
+        <a href="partnerships.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Partnerships</a>
+        <a href="blog.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Insights &amp; Guides</a>
+        <a href="faq.html" class="text-white/85 hover:text-[#F8C800] transition-colors">FAQ &amp; Doubts</a>
+        <a href="contact.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Book a Demo</a>
+        <a href="contact.html?topic=partnership" class="text-white/85 hover:text-[#F8C800] transition-colors">Partner Inquiry</a>
+      </div>
+
+      <div class="flex flex-col gap-3 text-xs">
+        <span class="text-white/45 uppercase tracking-wider font-semibold text-[10px] mb-1">Company &amp; Legal</span>
+        <a href="about.html" class="text-white/85 hover:text-[#F8C800] transition-colors">About Behards</a>
+        <a href="about.html#gateway" class="text-white/85 hover:text-[#F8C800] transition-colors">Gateway Web Tech</a>
+        <a href="contact.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Contact Us</a>
+        <a href="privacy-policy.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Privacy Policy</a>
+        <a href="terms.html" class="text-white/85 hover:text-[#F8C800] transition-colors">Terms of Service</a>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright & Direct Line Bar -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+      <p class="text-xs text-white/50">&copy; 2026 Behards. Powered by Gateway Web Technologies. All rights reserved.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-white/60">
+        <a href="tel:+919849497911" class="hover:text-[#F8C800] transition-colors">+91 9849497911</a>
+        <span>&bull;</span>
+        <a href="mailto:mallipurapusiva@gmail.com" class="hover:text-[#F8C800] transition-colors">mallipurapusiva@gmail.com</a>
+        <span>&bull;</span>
+        <a href="mailto:gateway52@gmail.com" class="hover:text-[#F8C800] transition-colors">gateway52@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/grid-animation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
