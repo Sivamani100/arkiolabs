@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body { background-color: #FFFFFF; color: #171717; font-family: 'Inter', sans-serif; }
+    html, body { background-color: #FFFFFF; color: #171717; overflow-x: hidden; font-family: 'Inter', sans-serif; }
     .logo-on-dark { filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.22)); }
   </style>
 </head>
@@ -37,7 +37,7 @@
           Book a Demo
           <svg width="10" height="10" viewBox="0 0 12 12" fill="none" class="w-2.5 h-2.5"><path d="M1.5 10.5L10.5 1.5M10.5 1.5H3M10.5 1.5V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors" aria-label="Toggle Menu">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl border border-white/25 bg-white/10 text-white hover:bg-white/20 transition-colors" aria-label="Toggle Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -45,7 +45,7 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-lg flex flex-col px-6 py-6 gap-3.5 z-40">
+    <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full max-h-[calc(100vh-5rem)] overflow-y-auto bg-white/95 backdrop-blur-xl border-b border-black/[0.06] shadow-lg flex flex-col px-6 py-6 gap-3.5 z-40">
       
 <a href="solutions.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Solutions</a>      <a href="how-it-works.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">How It Works</a>      <a href="partnerships.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Partnerships</a>      <a href="blog.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Blog</a>      <a href="faq.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">FAQ &amp; Doubts</a>      <a href="about.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">About</a>      <a href="contact.html" class="text-[15px] font-medium text-[#171717]/85 hover:text-[#209830] py-1.5 border-b border-black/[0.04]">Contact</a>
       <a href="contact.html" class="inline-flex justify-center items-center px-5 py-3 rounded-full bg-[#209830] text-white text-sm font-medium mt-2">Book a Demo</a>
@@ -127,9 +127,9 @@
       </div>
     </div>
 
-    <!-- Unified Expanded Footer Links Grid + Direct Contacts (Identical Across All Pages) -->
-    <div class="relative z-20 w-full max-w-7xl mx-auto mt-20 pt-14 border-t border-white/15 grid grid-cols-2 md:grid-cols-6 gap-8 lg:gap-10 text-left">
-      <div class="col-span-2 space-y-4">
+    <!-- Unified Expanded Footer Links Grid (Zero Email/Phone Links) -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-16 md:mt-20 pt-12 md:pt-14 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-8 lg:gap-10 text-left">
+      <div class="col-span-1 sm:col-span-2 space-y-4">
         <a href="index.html" class="inline-flex items-center">
           <img src="assets/behards-logo.png" alt="Behards" class="h-8 w-auto logo-on-dark">
         </a>
@@ -140,21 +140,10 @@
         <p class="text-xs text-white/65 leading-relaxed max-w-sm">
           Modular B2B software solutions helping companies, schools, and offices manage attendance, billing, ERP workflows, and reporting reliably.
         </p>
-
-        <!-- Direct Contact Block -->
-        <div class="pt-2 space-y-2 text-xs text-white/80">
-          <a href="tel:+919849497911" class="flex items-center gap-2 hover:text-[#F8C800] transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#209830] shrink-0"></span>
-            <span class="font-medium">+91 9849497911</span>
-          </a>
-          <a href="mailto:mallipurapusiva@gmail.com" class="flex items-center gap-2 hover:text-[#F8C800] transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F8C800] shrink-0"></span>
-            <span>mallipurapusiva@gmail.com</span>
-          </a>
-          <a href="mailto:gateway52@gmail.com" class="flex items-center gap-2 hover:text-[#F8C800] transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#209830] shrink-0"></span>
-            <span>gateway52@gmail.com</span>
-          </a>
+        <div class="pt-1 flex items-center gap-2 text-[11px] font-medium text-white/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#209830]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F8C800]"></span>
+          <span class="ml-0.5">Companies &bull; Schools &bull; Offices</span>
         </div>
       </div>
 
@@ -195,15 +184,15 @@
       </div>
     </div>
 
-    <!-- Bottom Copyright & Direct Line Bar -->
-    <div class="relative z-20 w-full max-w-7xl mx-auto mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+    <!-- Bottom Copyright & Legal Bar -->
+    <div class="relative z-20 w-full max-w-7xl mx-auto mt-12 md:mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
       <p class="text-xs text-white/50">&copy; 2026 Behards. Powered by Gateway Web Technologies. All rights reserved.</p>
       <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-white/60">
-        <a href="tel:+919849497911" class="hover:text-[#F8C800] transition-colors">+91 9849497911</a>
+        <a href="contact.html" class="hover:text-[#F8C800] transition-colors">Contact Desk</a>
         <span>&bull;</span>
-        <a href="mailto:mallipurapusiva@gmail.com" class="hover:text-[#F8C800] transition-colors">mallipurapusiva@gmail.com</a>
+        <a href="privacy-policy.html" class="hover:text-[#F8C800] transition-colors">Privacy Policy</a>
         <span>&bull;</span>
-        <a href="mailto:gateway52@gmail.com" class="hover:text-[#F8C800] transition-colors">gateway52@gmail.com</a>
+        <a href="terms.html" class="hover:text-[#F8C800] transition-colors">Terms of Service</a>
       </div>
     </div>
   </footer>
